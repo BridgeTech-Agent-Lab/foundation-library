@@ -55,5 +55,20 @@ static inline int32_t foundation_library_clamp_parameter(
     return value;
 }
 
+/* Multiply a bounded signed sample by a non-negative Q16 fraction without
+ * requiring a target 64-bit runtime helper. */
+static inline int32_t foundation_library_mul_q16(
+    int32_t value, uint32_t fraction)
+{
+    int negative = value < 0;
+    uint32_t magnitude = negative
+        ? (uint32_t)(-(value + 1)) + 1u : (uint32_t)value;
+    uint32_t product = (magnitude >> 16) * fraction
+        + (((magnitude & 0xFFFFu) * (fraction & 0xFFFFu)) >> 16)
+        + (magnitude & 0xFFFFu) * (fraction >> 16);
+
+    return negative ? -(int32_t)product : (int32_t)product;
+}
+
 #endif
 

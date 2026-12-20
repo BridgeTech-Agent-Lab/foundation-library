@@ -20,4 +20,10 @@ jobs:
           cc -std=c99 -Wall -Wextra -Werror -Iinclude \
             tests/bitcrusher_test.c -o build/bitcrusher_test
           build/bitcrusher_test
+          cc -std=c99 -Wall -Wextra -Werror -Iinclude \
+            tests/germanium_od_test.c -o build/germanium_od_test
+          build/germanium_od_test
+          cc -std=c99 -Wall -Wextra -Werror -Iinclude \
+            tests/bassballs_test.c -o build/bassballs_test
+          build/bassballs_test
 

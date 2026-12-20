@@ -8,8 +8,10 @@ algorithms. Products explicitly select and pin the modules they use.
 
 ## Initial scope
 
-The first module is a dual-lane fixed-point Bit Crusher extracted from NRDLR.
-Each effect receives left and right lanes, even when the algorithm is mono-safe.
+The first modules are dual-lane fixed-point effects extracted from current
+product prototypes: Bit Crusher from NRDLR, plus experimental Germanium OD and
+Bass Balls-style twin-filter models from BoarO. Each effect receives left and
+right lanes, even when the algorithm is mono-safe.
 The product owns bypass, ordering, wet/dry routing, persistence, modulation,
 and user-facing parameter mapping.
 
@@ -24,11 +26,13 @@ and user-facing parameter mapping.
 
 The general contract is defined in `include/foundation_library/effect.h`.
 The canonical Bit Crusher behavior is defined in
-`docs/bitcrusher-contract.md`.
+`docs/bitcrusher-contract.md`. The two BoarO-derived modules are explicitly
+experimental and are defined in `docs/germanium-od-contract.md` and
+`docs/bassballs-contract.md`.
 
 ## Status
 
-Experimental. The Bit Crusher implementation is currently a prototype; it
-must be brought into conformance with `docs/bitcrusher-contract.md` and then
-validated in the Laboratory before the module is treated as a stable release.
+Experimental. All modules require Laboratory validation before they are
+treated as stable releases. No product should consume these modules merely
+because a similarly named product effect exists.
 
