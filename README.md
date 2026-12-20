@@ -22,11 +22,13 @@ and user-facing parameter mapping.
 - No display, MIDI, storage, or Foundation-platform dependencies.
 - Product workflows pin an exact Library commit or release tag.
 
-The contract is defined in `include/foundation_library/effect.h`.
+The general contract is defined in `include/foundation_library/effect.h`.
+The canonical Bit Crusher behavior is defined in
+`docs/bitcrusher-contract.md`.
 
 ## Status
 
-Experimental. The Bit Crusher is the first reference implementation; its
-musical defaults and target resource costs still need validation in the
-Laboratory before the module is treated as a stable release.
+Experimental. The Bit Crusher implementation is currently a prototype; it
+must be brought into conformance with `docs/bitcrusher-contract.md` and then
+validated in the Laboratory before the module is treated as a stable release.
 
