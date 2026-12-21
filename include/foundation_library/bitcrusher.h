@@ -50,10 +50,6 @@ static inline int32_t foundation_library_bitcrusher_quantize(
     magnitude = sample < 0
         ? (uint32_t)(-(sample + 1)) + 1u : (uint32_t)sample;
     quantized = (magnitude + half_step) & ~step_mask;
-    /* Keep every nonzero input audible at the first mid-rise level. */
-    if (sample != 0 && quantized == 0u)
-        quantized = half_step;
-
     if (sample < 0) {
         if (quantized > 0x00800000u)
             quantized = 0x00800000u;

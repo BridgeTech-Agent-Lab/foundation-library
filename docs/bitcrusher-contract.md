@@ -1,6 +1,6 @@
 # Bit Crusher contract
 
-Status: proposed canonical Foundation Library contract, revision 2.
+Status: proposed canonical Foundation Library contract, revision 3.
 
 This document is the behavioral source of truth for the Library Bit Crusher.
 Product implementations, including NRDLR, adapt their UI and automation to
@@ -50,12 +50,11 @@ For each refresh frame:
 Quantization is symmetric and deterministic: the positive and negative sides
 use the same step size and do not introduce a lane-dependent bias.
 
-Every nonzero input preserves its sign and reaches at least the first nonzero
-mid-rise quantization level (`step / 2`). This prevents low-level signals from
-disappearing at the coarsest settings without forcing them to full scale:
-`BITS = 1` produces a half-scale bipolar, square-like result; `BITS = 2..4`
-produce increasingly coarse but audible stepped results. Zero input remains
-exactly zero.
+The quantizer is zero-centered and mid-tread. Consequently, inputs below the
+first quantization threshold may become zero at coarse settings. This is
+intentional for the current contract; a future amplitude-preserving range or
+threshold design must be specified separately rather than injecting a fixed
+output level for small inputs.
 
 `SAMPLE_HOLD = 1` means no sample-rate reduction. `BITS = 24` means the
 quantizer is transparent apart from the sample-hold, mix, and level stages.
