@@ -27,10 +27,41 @@ static void test_quantization_and_stereo_lanes(void)
     foundation_library_bitcrusher_init(&crusher, 48000u);
     crusher.bits = 8u;
     foundation_library_bitcrusher_process(&crusher, left, right, 2u);
-    assert(left[0] == 0);
-    assert(left[1] == 0);
-    assert(right[0] == -65536);
-    assert(right[1] == 65536);
+    assert(left[0] > 0);
+    assert(left[1] < 0);
+    assert(right[0] < 0);
+    assert(right[1] > 0);
+    assert(crusher.range_peak >= 54321u);
+}
+
+static void test_range_staging_low_bits_and_saturation(void)
+{
+    FoundationLibraryBitCrusher crusher;
+
+    for (uint8_t bits = 1u; bits <= 4u; ++bits) {
+        int32_t left[1] = {100000};
+        int32_t right[1] = {-100000};
+
+        foundation_library_bitcrusher_init(&crusher, 48000u);
+        crusher.bits = bits;
+        foundation_library_bitcrusher_process(&crusher, left, right, 1u);
+        assert(left[0] > 0);
+        assert(right[0] < 0);
+        assert(left[0] <= FOUNDATION_LIBRARY_AUDIO_MAX);
+        assert(right[0] >= -((int32_t)FOUNDATION_LIBRARY_AUDIO_MAX) - 1);
+    }
+
+    foundation_library_bitcrusher_init(&crusher, 48000u);
+    crusher.bits = 1u;
+    {
+        int32_t left[1] = {FOUNDATION_LIBRARY_AUDIO_MAX};
+        int32_t right[1] = {
+            -((int32_t)FOUNDATION_LIBRARY_AUDIO_MAX) - 1};
+
+        foundation_library_bitcrusher_process(&crusher, left, right, 1u);
+        assert(left[0] <= FOUNDATION_LIBRARY_AUDIO_MAX);
+        assert(right[0] >= -((int32_t)FOUNDATION_LIBRARY_AUDIO_MAX) - 1);
+    }
 }
 
 static void test_rate_reduction_and_reset(void)
@@ -51,6 +82,7 @@ static void test_rate_reduction_and_reset(void)
     assert(crusher.hold_phase == 0u);
     assert(crusher.held_left == 0);
     assert(crusher.held_right == 0);
+    assert(crusher.range_peak == 0u);
 }
 
 static void test_mix_level_and_descriptor(void)
@@ -84,6 +116,7 @@ int main(void)
     assert(foundation_library_bitcrusher_effect.parameter_count == 4u);
     test_defaults_and_silence();
     test_quantization_and_stereo_lanes();
+    test_range_staging_low_bits_and_saturation();
     test_rate_reduction_and_reset();
     test_mix_level_and_descriptor();
     return 0;

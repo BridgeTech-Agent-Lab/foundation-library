@@ -1,6 +1,6 @@
 # Bit Crusher contract
 
-Status: proposed canonical Foundation Library contract, revision 3.
+Status: proposed canonical Foundation Library contract, revision 4.
 
 This document is the behavioral source of truth for the Library Bit Crusher.
 Product implementations, including NRDLR, adapt their UI and automation to
@@ -47,14 +47,22 @@ For each refresh frame:
 4. Apply `LEVEL` to the blended result.
 5. Saturate both outputs to the signed 24-bit working range.
 
+Before quantization, the module tracks the larger absolute value of the two
+input lanes. It applies the same bounded power-of-two input gain to both lanes
+when the recent shared peak is below the working-range midpoint, then applies
+the matching inverse gain after the mix and level stages. The gain attacks
+immediately and releases gradually at approximately 1/64 of the remaining
+range per frame. The maximum gain is 64x. This range staging keeps quiet input
+signals audible at coarse bit settings without changing stereo balance or
+raising normally full-scale signals.
+
 Quantization is symmetric and deterministic: the positive and negative sides
 use the same step size and do not introduce a lane-dependent bias.
 
-The quantizer is zero-centered and mid-tread. Consequently, inputs below the
-first quantization threshold may become zero at coarse settings. This is
-intentional for the current contract; a future amplitude-preserving range or
-threshold design must be specified separately rather than injecting a fixed
-output level for small inputs.
+The quantizer is zero-centered and mid-tread. Range staging makes the normal
+product signal range available to the quantizer, but extremely small inputs
+can still become zero at the coarsest settings. This is intentional; the
+module does not inject a fixed output level or a DC offset to force activity.
 
 `SAMPLE_HOLD = 1` means no sample-rate reduction. `BITS = 24` means the
 quantizer is transparent apart from the sample-hold, mix, and level stages.
@@ -67,7 +75,7 @@ does not smooth parameters; products own smoothing or modulation policy.
 The module must provide:
 
 - initialization with the target sample rate;
-- reset, clearing both held samples and the hold counter;
+- reset, clearing the held samples, hold counter, and adaptive range state;
 - bounded processing with no allocation;
 - a descriptor exposing the four parameters and state size.
 

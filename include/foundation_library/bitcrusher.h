@@ -18,7 +18,8 @@ enum {
     FOUNDATION_LIBRARY_BITCRUSHER_MIN_MIX = 0,
     FOUNDATION_LIBRARY_BITCRUSHER_MAX_MIX = 127,
     FOUNDATION_LIBRARY_BITCRUSHER_MIN_LEVEL = 0,
-    FOUNDATION_LIBRARY_BITCRUSHER_MAX_LEVEL = 127
+    FOUNDATION_LIBRARY_BITCRUSHER_MAX_LEVEL = 127,
+    FOUNDATION_LIBRARY_BITCRUSHER_MAX_GAIN_SHIFT = 6
 };
 
 typedef struct {
@@ -29,6 +30,7 @@ typedef struct {
     uint8_t hold_phase;
     int32_t held_left;
     int32_t held_right;
+    uint32_t range_peak;
 } FoundationLibraryBitCrusher;
 
 static inline int32_t foundation_library_bitcrusher_quantize(
@@ -60,6 +62,76 @@ static inline int32_t foundation_library_bitcrusher_quantize(
     return (int32_t)quantized;
 }
 
+static inline uint32_t foundation_library_bitcrusher_magnitude(
+    int32_t sample)
+{
+    return sample < 0
+        ? (uint32_t)(-(sample + 1)) + 1u : (uint32_t)sample;
+}
+
+static inline void foundation_library_bitcrusher_update_range_peak(
+    FoundationLibraryBitCrusher *crusher, int32_t left, int32_t right)
+{
+    uint32_t peak = foundation_library_bitcrusher_magnitude(left);
+    uint32_t right_peak = foundation_library_bitcrusher_magnitude(right);
+    uint32_t decay;
+
+    if (right_peak > peak)
+        peak = right_peak;
+    if (peak >= crusher->range_peak) {
+        crusher->range_peak = peak;
+        return;
+    }
+    decay = (crusher->range_peak - peak) >> 6;
+    if (!decay)
+        decay = 1u;
+    crusher->range_peak -= decay;
+}
+
+static inline uint8_t foundation_library_bitcrusher_gain_shift(
+    const FoundationLibraryBitCrusher *crusher)
+{
+    uint32_t peak = crusher->range_peak;
+    uint8_t shift = 0u;
+
+    if (!peak)
+        return 0u;
+    if (peak <= ((uint32_t)FOUNDATION_LIBRARY_AUDIO_MAX >> 1))
+        shift = 1u;
+    if (peak <= ((uint32_t)FOUNDATION_LIBRARY_AUDIO_MAX >> 2))
+        shift = 2u;
+    if (peak <= ((uint32_t)FOUNDATION_LIBRARY_AUDIO_MAX >> 3))
+        shift = 3u;
+    if (peak <= ((uint32_t)FOUNDATION_LIBRARY_AUDIO_MAX >> 4))
+        shift = 4u;
+    if (peak <= ((uint32_t)FOUNDATION_LIBRARY_AUDIO_MAX >> 5))
+        shift = 5u;
+    if (peak <= ((uint32_t)FOUNDATION_LIBRARY_AUDIO_MAX >> 6))
+        shift = FOUNDATION_LIBRARY_BITCRUSHER_MAX_GAIN_SHIFT;
+    return shift;
+}
+
+static inline int32_t foundation_library_bitcrusher_gain_in(
+    int32_t sample, uint8_t shift)
+{
+    const int32_t positive_limit =
+        FOUNDATION_LIBRARY_AUDIO_MAX >> shift;
+    const int32_t negative_limit =
+        (FOUNDATION_LIBRARY_AUDIO_MAX + 1) >> shift;
+
+    if (sample > positive_limit)
+        return FOUNDATION_LIBRARY_AUDIO_MAX;
+    if (sample < -negative_limit)
+        return -((int32_t)FOUNDATION_LIBRARY_AUDIO_MAX) - 1;
+    return sample << shift;
+}
+
+static inline int32_t foundation_library_bitcrusher_gain_out(
+    int32_t sample, uint8_t shift)
+{
+    return shift ? sample / (int32_t)(1u << shift) : sample;
+}
+
 static inline void foundation_library_bitcrusher_init(
     void *state, uint32_t sample_rate)
 {
@@ -75,6 +147,7 @@ static inline void foundation_library_bitcrusher_init(
     crusher->hold_phase = 0u;
     crusher->held_left = 0;
     crusher->held_right = 0;
+    crusher->range_peak = 0u;
 }
 
 static inline void foundation_library_bitcrusher_reset(void *state)
@@ -86,6 +159,7 @@ static inline void foundation_library_bitcrusher_reset(void *state)
     crusher->hold_phase = 0u;
     crusher->held_left = 0;
     crusher->held_right = 0;
+    crusher->range_peak = 0u;
 }
 
 static inline int32_t foundation_library_bitcrusher_mix(
@@ -130,6 +204,17 @@ static inline void foundation_library_bitcrusher_process(
         ? FOUNDATION_LIBRARY_BITCRUSHER_MAX_LEVEL : crusher->level;
 
     for (uint32_t index = 0; index < frames; ++index) {
+        uint8_t gain_shift;
+
+        foundation_library_bitcrusher_update_range_peak(
+            crusher, left[index], right[index]);
+        gain_shift = foundation_library_bitcrusher_gain_shift(crusher);
+        if (gain_shift) {
+            left[index] = foundation_library_bitcrusher_gain_in(
+                left[index], gain_shift);
+            right[index] = foundation_library_bitcrusher_gain_in(
+                right[index], gain_shift);
+        }
         if (crusher->hold_phase == 0u) {
             crusher->held_left =
                 foundation_library_bitcrusher_quantize(left[index], bits);
@@ -142,6 +227,12 @@ static inline void foundation_library_bitcrusher_process(
         right[index] = foundation_library_bitcrusher_level(
             foundation_library_bitcrusher_mix(right[index], crusher->held_right,
                                               mix), level);
+        if (gain_shift) {
+            left[index] = foundation_library_bitcrusher_gain_out(
+                left[index], gain_shift);
+            right[index] = foundation_library_bitcrusher_gain_out(
+                right[index], gain_shift);
+        }
         ++crusher->hold_phase;
         if (crusher->hold_phase >= sample_hold)
             crusher->hold_phase = 0u;
