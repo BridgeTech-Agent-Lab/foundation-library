@@ -16,5 +16,9 @@ must be measured in Laboratory before it is considered stable.
 | 2 | `VOLTS` | 0–127 | 127 | Available headroom |
 
 The model uses bounded asymmetric soft clipping and target-safe fixed-point
-arithmetic. It has no allocation, no floating point, and no hidden state apart
-from its parameter values.
+arithmetic. Its Q23 headroom spans approximately one-third through full-scale
+as `VOLTS` rises from 0 to 127. Consequently, the default `GAIN=0,
+VOLTS=127` setting preserves a normal full-range input until it is actually
+overdriven; higher gain then supplies the nonlinear drive. It has no
+allocation, no floating point, and no hidden state apart from its parameter
+values.

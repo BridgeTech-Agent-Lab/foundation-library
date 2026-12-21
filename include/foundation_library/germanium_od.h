@@ -57,10 +57,18 @@ static inline int32_t foundation_library_germanium_od_process_sample(
     int32_t negative_limit;
     uint32_t drive_q8;
     int32_t driven;
+    const uint32_t minimum_headroom =
+        FOUNDATION_LIBRARY_AUDIO_MAX / 3u;
+    const uint32_t headroom_range =
+        (FOUNDATION_LIBRARY_AUDIO_MAX * 2u) / 3u;
 
     if (!od)
         return sample;
-    headroom = 256000 + ((int32_t)od->volts * 512000) / 127;
+    /* The Library contract is full-range Q23. BoarO's original model used
+     * a smaller internal signal domain and restored its scale after the FX
+     * stage; keep the same musical range directly in the shared domain. */
+    headroom = (int32_t)(minimum_headroom +
+        (headroom_range * (uint32_t)od->volts) / 127u);
     bias_shift = ((int32_t)od->bias - 64) * headroom / 256;
     positive_limit = headroom + bias_shift;
     negative_limit = headroom - bias_shift;
