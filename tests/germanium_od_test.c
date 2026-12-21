@@ -53,6 +53,20 @@ static void test_volts_controls_headroom(void)
     assert(left[0] == 5800000);
 }
 
+static void test_low_gain_does_not_hit_output_rail(void)
+{
+    FoundationLibraryGermaniumOd od;
+    int32_t left[1] = {5800000};
+    int32_t right[1] = {5800000};
+
+    foundation_library_germanium_od_init(&od, 44100u);
+    od.gain = 19u;
+    foundation_library_germanium_od_process(&od, left, right, 1u);
+    assert(left[0] > 5800000);
+    assert(left[0] < FOUNDATION_LIBRARY_AUDIO_MAX);
+    assert(right[0] == left[0]);
+}
+
 int main(void)
 {
     assert(foundation_library_germanium_od_effect.parameter_count == 3u);
@@ -60,5 +74,6 @@ int main(void)
     test_defaults_preserve_full_scale_reference();
     test_drive_and_bias_are_finite();
     test_volts_controls_headroom();
+    test_low_gain_does_not_hit_output_rail();
     return 0;
 }

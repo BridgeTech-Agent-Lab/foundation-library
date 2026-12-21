@@ -56,11 +56,13 @@ static inline int32_t foundation_library_germanium_od_process_sample(
     int32_t positive_limit;
     int32_t negative_limit;
     uint32_t drive_q8;
+    uint32_t gain_squared;
     int32_t driven;
     const uint32_t minimum_headroom =
         FOUNDATION_LIBRARY_AUDIO_MAX / 3u;
     const uint32_t headroom_range =
-        (FOUNDATION_LIBRARY_AUDIO_MAX * 2u) / 3u;
+        (FOUNDATION_LIBRARY_AUDIO_MAX * 3u) / 4u
+        - minimum_headroom;
 
     if (!od)
         return sample;
@@ -72,7 +74,9 @@ static inline int32_t foundation_library_germanium_od_process_sample(
     bias_shift = ((int32_t)od->bias - 64) * headroom / 256;
     positive_limit = headroom + bias_shift;
     negative_limit = headroom - bias_shift;
-    drive_q8 = 256u + ((uint32_t)od->gain * 768u) / 127u;
+    /* Ease into overdrive through the useful low and middle range. */
+    gain_squared = (uint32_t)od->gain * (uint32_t)od->gain;
+    drive_q8 = 256u + (gain_squared * 768u) / (127u * 127u);
     driven = foundation_library_mul_q16(sample, drive_q8 * 256u);
 
     return driven >= 0
