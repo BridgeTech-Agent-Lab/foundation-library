@@ -51,10 +51,11 @@ Quantization is symmetric and deterministic: the positive and negative sides
 use the same step size and do not introduce a lane-dependent bias.
 
 Every nonzero input preserves its sign and reaches at least the first nonzero
-quantization level. This prevents low-level signals from disappearing at the
-coarsest settings: `BITS = 1` produces a hard bipolar, square-like result;
-`BITS = 2..4` produce increasingly coarse but audible stepped results. Zero
-input remains exactly zero.
+mid-rise quantization level (`step / 2`). This prevents low-level signals from
+disappearing at the coarsest settings without forcing them to full scale:
+`BITS = 1` produces a half-scale bipolar, square-like result; `BITS = 2..4`
+produce increasingly coarse but audible stepped results. Zero input remains
+exactly zero.
 
 `SAMPLE_HOLD = 1` means no sample-rate reduction. `BITS = 24` means the
 quantizer is transparent apart from the sample-hold, mix, and level stages.

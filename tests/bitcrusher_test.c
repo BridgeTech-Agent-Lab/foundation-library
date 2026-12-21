@@ -27,8 +27,8 @@ static void test_quantization_and_stereo_lanes(void)
     foundation_library_bitcrusher_init(&crusher, 48000u);
     crusher.bits = 8u;
     foundation_library_bitcrusher_process(&crusher, left, right, 2u);
-    assert(left[0] == 65536);
-    assert(left[1] == -65536);
+    assert(left[0] == 32768);
+    assert(left[1] == -32768);
     assert(right[0] == -65536);
     assert(right[1] == 65536);
 }
@@ -37,7 +37,7 @@ static void test_low_bit_quantization_is_audible(void)
 {
     static const uint8_t bits[] = {1u, 2u, 3u, 4u};
     static const int32_t first_level[] = {
-        0x007FFFFF, 0x00400000, 0x00200000, 0x00100000
+        0x00400000, 0x00200000, 0x00100000, 0x00080000
     };
 
     for (uint32_t index = 0; index < 4u; ++index) {
@@ -46,8 +46,7 @@ static void test_low_bit_quantization_is_audible(void)
         int32_t negative =
             foundation_library_bitcrusher_quantize(-100000, bits[index]);
         assert(positive == first_level[index]);
-        assert(negative == -first_level[index] ||
-               (bits[index] == 1u && negative == -0x00800000));
+        assert(negative == -first_level[index]);
         assert(positive > 0);
         assert(negative < 0);
     }
