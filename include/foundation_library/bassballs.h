@@ -118,8 +118,8 @@ static inline void foundation_library_bassballs_init(
     (void)sample_rate;
     if (!balls)
         return;
-    balls->response = 64u;
-    balls->distortion = 0u;
+    balls->response = 75u;
+    balls->distortion = 1u;
     foundation_library_bassballs_reset(balls);
 }
 
@@ -157,9 +157,9 @@ static const FoundationLibraryParameter
     foundation_library_bassballs_parameters[] = {
         {"RESPONSE", "sweep range",
          FOUNDATION_LIBRARY_BASSBALLS_MIN_RESPONSE,
-         FOUNDATION_LIBRARY_BASSBALLS_MAX_RESPONSE, 64},
+         FOUNDATION_LIBRARY_BASSBALLS_MAX_RESPONSE, 75},
         {"DIST", "switch", FOUNDATION_LIBRARY_BASSBALLS_MIN_DIST,
-         FOUNDATION_LIBRARY_BASSBALLS_MAX_DIST, 0},
+         FOUNDATION_LIBRARY_BASSBALLS_MAX_DIST, 1},
     };
 
 static const FoundationLibraryEffect foundation_library_bassballs_effect = {

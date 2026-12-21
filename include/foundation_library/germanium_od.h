@@ -92,9 +92,9 @@ static inline void foundation_library_germanium_od_init(
     (void)sample_rate;
     if (!od)
         return;
-    od->gain = 0u;
-    od->bias = 64u;
-    od->volts = 127u;
+    od->gain = 110u;
+    od->bias = 24u;
+    od->volts = 8u;
 }
 
 static inline void foundation_library_germanium_od_reset(void *state)
@@ -120,11 +120,11 @@ static inline void foundation_library_germanium_od_process(
 static const FoundationLibraryParameter
     foundation_library_germanium_od_parameters[] = {
         {"GAIN", "drive", FOUNDATION_LIBRARY_GERMANIUM_OD_MIN_GAIN,
-         FOUNDATION_LIBRARY_GERMANIUM_OD_MAX_GAIN, 0},
+         FOUNDATION_LIBRARY_GERMANIUM_OD_MAX_GAIN, 110},
         {"BIAS", "bias", FOUNDATION_LIBRARY_GERMANIUM_OD_MIN_BIAS,
-         FOUNDATION_LIBRARY_GERMANIUM_OD_MAX_BIAS, 64},
+         FOUNDATION_LIBRARY_GERMANIUM_OD_MAX_BIAS, 24},
         {"VOLTS", "supply", FOUNDATION_LIBRARY_GERMANIUM_OD_MIN_VOLTS,
-         FOUNDATION_LIBRARY_GERMANIUM_OD_MAX_VOLTS, 127},
+         FOUNDATION_LIBRARY_GERMANIUM_OD_MAX_VOLTS, 8},
     };
 
 static const FoundationLibraryEffect foundation_library_germanium_od_effect = {

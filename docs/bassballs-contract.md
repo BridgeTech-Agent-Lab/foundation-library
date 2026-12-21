@@ -11,8 +11,8 @@ parameters. Products own bypass, routing, persistence, modulation, and UI.
 
 | ID | Name | Range | Default | Meaning |
 |---:|---|---:|---:|---|
-| 0 | `RESPONSE` | 0–127 | 64 | Envelope-driven sweep range |
-| 1 | `DIST` | 0–1 | 0 | Input harmonic enrichment switch |
+| 0 | `RESPONSE` | 0–127 | 75 | Envelope-driven sweep range |
+| 1 | `DIST` | 0–1 | 1 | Input harmonic enrichment switch |
 
 The current model uses two dynamically swept filter paths and a bounded
 envelope follower. It is tuned for the FM-1's approximately 44.1 kHz path,

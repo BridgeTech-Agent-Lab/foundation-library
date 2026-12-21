@@ -11,6 +11,9 @@ static void test_defaults_preserve_full_scale_reference(void)
     int32_t right[2] = {-5800000, 5800000};
 
     foundation_library_germanium_od_init(&od, 44100u);
+    od.gain = 0u;
+    od.bias = 64u;
+    od.volts = 127u;
     foundation_library_germanium_od_process(&od, left, right, 2u);
     assert(left[0] == 5800000 && left[1] == -5800000);
     assert(right[0] == -5800000 && right[1] == 5800000);
@@ -41,6 +44,8 @@ static void test_volts_controls_headroom(void)
     int32_t right[1] = {5800000};
 
     foundation_library_germanium_od_init(&od, 44100u);
+    od.gain = 0u;
+    od.bias = 64u;
     od.volts = 0u;
     foundation_library_germanium_od_process(&od, left, right, 1u);
     assert(left[0] < 5800000);
@@ -49,6 +54,9 @@ static void test_volts_controls_headroom(void)
     foundation_library_germanium_od_init(&od, 44100u);
     left[0] = 5800000;
     right[0] = 5800000;
+    od.gain = 0u;
+    od.bias = 64u;
+    od.volts = 127u;
     foundation_library_germanium_od_process(&od, left, right, 1u);
     assert(left[0] == 5800000);
 }
@@ -60,6 +68,8 @@ static void test_low_gain_does_not_hit_output_rail(void)
     int32_t right[1] = {5800000};
 
     foundation_library_germanium_od_init(&od, 44100u);
+    od.bias = 64u;
+    od.volts = 127u;
     od.gain = 19u;
     foundation_library_germanium_od_process(&od, left, right, 1u);
     assert(left[0] > 5800000);
@@ -70,7 +80,9 @@ static void test_low_gain_does_not_hit_output_rail(void)
 int main(void)
 {
     assert(foundation_library_germanium_od_effect.parameter_count == 3u);
-    assert(foundation_library_germanium_od_parameters[1].initial == 64);
+    assert(foundation_library_germanium_od_parameters[0].initial == 110);
+    assert(foundation_library_germanium_od_parameters[1].initial == 24);
+    assert(foundation_library_germanium_od_parameters[2].initial == 8);
     test_defaults_preserve_full_scale_reference();
     test_drive_and_bias_are_finite();
     test_volts_controls_headroom();

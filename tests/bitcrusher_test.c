@@ -11,6 +11,8 @@ static void test_defaults_and_silence(void)
     int32_t right[4] = {0, 0, 0, 0};
 
     foundation_library_bitcrusher_init(&crusher, 48000u);
+    assert(crusher.bits == 8u);
+    assert(crusher.sample_hold == 24u);
     foundation_library_bitcrusher_process(&crusher, left, right, 4u);
     for (uint32_t index = 0; index < 4u; ++index) {
         assert(left[index] == 0);
@@ -26,6 +28,7 @@ static void test_quantization_and_stereo_lanes(void)
 
     foundation_library_bitcrusher_init(&crusher, 48000u);
     crusher.bits = 8u;
+    crusher.sample_hold = 1u;
     foundation_library_bitcrusher_process(&crusher, left, right, 2u);
     assert(left[0] > 0);
     assert(left[1] < 0);
@@ -106,7 +109,8 @@ static void test_mix_level_and_descriptor(void)
     assert(right[0] == 0);
 
     assert(foundation_library_bitcrusher_effect.parameter_count == 4u);
-    assert(foundation_library_bitcrusher_parameters[1].initial == 1);
+    assert(foundation_library_bitcrusher_parameters[0].initial == 8);
+    assert(foundation_library_bitcrusher_parameters[1].initial == 24);
     assert(foundation_library_bitcrusher_parameters[2].initial == 127);
     assert(foundation_library_bitcrusher_parameters[3].initial == 127);
 }

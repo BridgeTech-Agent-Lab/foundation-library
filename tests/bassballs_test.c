@@ -43,7 +43,8 @@ static void test_dual_lane_response_and_distortion(void)
 int main(void)
 {
     assert(foundation_library_bassballs_effect.parameter_count == 2u);
-    assert(foundation_library_bassballs_parameters[0].initial == 64);
+    assert(foundation_library_bassballs_parameters[0].initial == 75);
+    assert(foundation_library_bassballs_parameters[1].initial == 1);
     test_silence_and_reset();
     test_dual_lane_response_and_distortion();
     return 0;

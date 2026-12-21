@@ -27,8 +27,8 @@ reused for different meanings.
 
 | ID | Name | Range | Default | Meaning |
 |---:|---|---:|---:|---|
-| 0 | `BITS` | 1–24 | 12 | Quantization resolution in significant bits |
-| 1 | `SAMPLE_HOLD` | 1–64 | 1 | Number of input frames represented by each held sample |
+| 0 | `BITS` | 1–24 | 8 | Quantization resolution in significant bits |
+| 1 | `SAMPLE_HOLD` | 1–64 | 24 | Number of input frames represented by each held sample |
 | 2 | `MIX` | 0–127 | 127 | Dry-to-crushed blend; 0 is fully dry, 127 fully crushed |
 | 3 | `LEVEL` | 0–127 | 127 | Post-effect output level |
 

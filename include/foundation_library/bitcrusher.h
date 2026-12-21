@@ -140,8 +140,8 @@ static inline void foundation_library_bitcrusher_init(
     (void)sample_rate;
     if (!crusher)
         return;
-    crusher->bits = 12u;
-    crusher->sample_hold = 1u;
+    crusher->bits = 8u;
+    crusher->sample_hold = 24u;
     crusher->mix = 127u;
     crusher->level = 127u;
     crusher->hold_phase = 0u;
@@ -242,10 +242,10 @@ static inline void foundation_library_bitcrusher_process(
 static const FoundationLibraryParameter
     foundation_library_bitcrusher_parameters[] = {
         {"BITS", "bits", FOUNDATION_LIBRARY_BITCRUSHER_MIN_BITS,
-         FOUNDATION_LIBRARY_BITCRUSHER_MAX_BITS, 12},
+         FOUNDATION_LIBRARY_BITCRUSHER_MAX_BITS, 8},
         {"SAMPLE_HOLD", "frames",
          FOUNDATION_LIBRARY_BITCRUSHER_MIN_SAMPLE_HOLD,
-         FOUNDATION_LIBRARY_BITCRUSHER_MAX_SAMPLE_HOLD, 1},
+         FOUNDATION_LIBRARY_BITCRUSHER_MAX_SAMPLE_HOLD, 24},
         {"MIX", "percent", FOUNDATION_LIBRARY_BITCRUSHER_MIN_MIX,
          FOUNDATION_LIBRARY_BITCRUSHER_MAX_MIX, 127},
         {"LEVEL", "percent", FOUNDATION_LIBRARY_BITCRUSHER_MIN_LEVEL,
