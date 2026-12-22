@@ -10,6 +10,7 @@ Laboratory and then used by any FM-1 synth that needs them.
 - **Bit Crusher** — reduces bit depth and sample rate.
 - **Germanium OD** — adds light-to-medium overdrive.
 - **Bass Balls** — adds an envelope-driven twin-filter sound.
+- **Stereo Tremolo** — modulates Left and Right with linked triangle VCAs.
 
 These are audio modules, not standalone firmware or plug-ins. Each product
 chooses which effects to include and how to present them to the player.

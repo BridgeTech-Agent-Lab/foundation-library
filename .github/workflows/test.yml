@@ -26,4 +26,7 @@ jobs:
           cc -std=c99 -Wall -Wextra -Werror -Iinclude \
             tests/bassballs_test.c -o build/bassballs_test
           build/bassballs_test
+          cc -std=c99 -Wall -Wextra -Werror -Iinclude \
+            tests/tremolo_test.c -o build/tremolo_test
+          build/tremolo_test
 
