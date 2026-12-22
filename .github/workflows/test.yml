@@ -29,4 +29,7 @@ jobs:
           cc -std=c99 -Wall -Wextra -Werror -Iinclude \
             tests/tremolo_test.c -o build/tremolo_test
           build/tremolo_test
+          cc -std=c99 -Wall -Wextra -Werror -Iinclude \
+            tests/killer_bee_filter_test.c -o build/killer_bee_filter_test
+          build/killer_bee_filter_test
 

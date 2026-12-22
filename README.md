@@ -11,6 +11,7 @@ Laboratory and then used by any FM-1 synth that needs them.
 - **Germanium OD** — adds light-to-medium overdrive.
 - **Bass Balls** — adds an envelope-driven twin-filter sound.
 - **Stereo Tremolo** — modulates Left and Right with linked triangle VCAs.
+- **Killer Bee Filter** — a Wasp-family-inspired nonlinear multimode filter.
 
 These are audio modules, not standalone firmware or plug-ins. Each product
 chooses which effects to include and how to present them to the player.
@@ -38,7 +39,8 @@ Laboratory is used to validate new or revised effects before they are promoted
 to products.
 
 For technical details, see the [dual-lane contract](docs/dual-lane-contract.md)
-and the individual [effect contracts](docs/).
+and the individual [effect contracts](docs/), including the
+[Killer Bee filter contract](docs/killer-bee-filter-contract.md).
 
 ## Credits and license
 
