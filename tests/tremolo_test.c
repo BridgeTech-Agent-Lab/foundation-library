@@ -79,6 +79,30 @@ static void test_stereo_inverts_right_phase(void)
     assert(different);
 }
 
+static void test_mode_transition_is_smoothed(void)
+{
+    FoundationLibraryTremolo tremolo;
+    int32_t left[500] = {5000000};
+    int32_t right[500] = {5000000};
+
+    foundation_library_tremolo_init(&tremolo, 44100u);
+    tremolo.rate = 127u;
+    tremolo.depth = 127u;
+    foundation_library_tremolo_process(&tremolo, left, right, 1u);
+    tremolo.mode = FOUNDATION_LIBRARY_TREMOLO_MODE_STEREO;
+    foundation_library_tremolo_process(&tremolo, left, right, 1u);
+    assert(tremolo.mode_blend_q16 > 0u);
+    assert(tremolo.mode_blend_q16 < 65536u);
+    foundation_library_tremolo_process(&tremolo, left, right, 500u);
+    assert(tremolo.mode_blend_q16 == 65536u);
+
+    tremolo.mode = FOUNDATION_LIBRARY_TREMOLO_MODE_MONO;
+    foundation_library_tremolo_process(&tremolo, left, right, 1u);
+    assert(tremolo.mode_blend_q16 < 65536u);
+    foundation_library_tremolo_process(&tremolo, left, right, 500u);
+    assert(tremolo.mode_blend_q16 == 0u);
+}
+
 static void test_no_cross_mix_and_bounds(void)
 {
     FoundationLibraryTremolo tremolo;
@@ -111,6 +135,7 @@ int main(void)
     test_bypass_and_mix_endpoints();
     test_mono_tracks_both_lanes();
     test_stereo_inverts_right_phase();
+    test_mode_transition_is_smoothed();
     test_no_cross_mix_and_bounds();
     return 0;
 }

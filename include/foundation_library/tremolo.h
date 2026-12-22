@@ -26,6 +26,7 @@ enum {
 typedef struct {
     uint32_t sample_rate;
     uint32_t phase;
+    uint32_t mode_blend_q16;
     uint8_t rate;
     uint8_t depth;
     uint8_t mix;
@@ -90,6 +91,7 @@ static inline void foundation_library_tremolo_init(
         return;
     tremolo->sample_rate = sample_rate;
     tremolo->phase = 0u;
+    tremolo->mode_blend_q16 = 0u;
     tremolo->rate = 32u;
     tremolo->depth = 64u;
     tremolo->mix = 127u;
@@ -101,8 +103,11 @@ static inline void foundation_library_tremolo_reset(void *state)
     FoundationLibraryTremolo *tremolo =
         (FoundationLibraryTremolo *)state;
 
-    if (tremolo)
+    if (tremolo) {
         tremolo->phase = 0u;
+        tremolo->mode_blend_q16 = tremolo->mode ==
+            FOUNDATION_LIBRARY_TREMOLO_MODE_STEREO ? 65536u : 0u;
+    }
 }
 
 static inline void foundation_library_tremolo_process(
@@ -111,21 +116,45 @@ static inline void foundation_library_tremolo_process(
     FoundationLibraryTremolo *tremolo =
         (FoundationLibraryTremolo *)state;
     uint32_t increment;
+    uint32_t mode_target;
+    uint32_t mode_step;
 
     if (!tremolo || !left || !right)
         return;
     increment = foundation_library_tremolo_phase_increment(
         tremolo->sample_rate, tremolo->rate);
+    mode_target = tremolo->mode == FOUNDATION_LIBRARY_TREMOLO_MODE_STEREO
+        ? 65536u : 0u;
+    mode_step = tremolo->sample_rate / 100u;
+    if (!mode_step)
+        mode_step = 1u;
+    mode_step = (65536u + mode_step - 1u) / mode_step;
     for (uint32_t index = 0u; index < frames; ++index) {
-        uint32_t right_phase = tremolo->mode ==
-            FOUNDATION_LIBRARY_TREMOLO_MODE_STEREO
-            ? tremolo->phase + 0x80000000u : tremolo->phase;
         int32_t dry_left = left[index];
         int32_t dry_right = right[index];
         int32_t wet_left = foundation_library_tremolo_process_sample(
             tremolo, dry_left, tremolo->phase);
-        int32_t wet_right = foundation_library_tremolo_process_sample(
-            tremolo, dry_right, right_phase);
+        int32_t wet_right_mono = foundation_library_tremolo_process_sample(
+            tremolo, dry_right, tremolo->phase);
+        int32_t wet_right_stereo = foundation_library_tremolo_process_sample(
+            tremolo, dry_right, tremolo->phase + 0x80000000u);
+        int32_t wet_right;
+
+        if (tremolo->mode_blend_q16 < mode_target) {
+            tremolo->mode_blend_q16 += mode_step;
+            if (tremolo->mode_blend_q16 > mode_target)
+                tremolo->mode_blend_q16 = mode_target;
+        } else if (tremolo->mode_blend_q16 > mode_target) {
+            if (tremolo->mode_blend_q16 < mode_step)
+                tremolo->mode_blend_q16 = mode_target;
+            else
+                tremolo->mode_blend_q16 -= mode_step;
+        }
+        wet_right = foundation_library_clamp_audio(
+            (int64_t)foundation_library_mul_q16(
+                wet_right_mono, 65536u - tremolo->mode_blend_q16) +
+            foundation_library_mul_q16(
+                wet_right_stereo, tremolo->mode_blend_q16));
 
         left[index] = foundation_library_tremolo_mix_sample(
             dry_left, wet_left, tremolo->mix);

@@ -19,6 +19,11 @@ the phase opposite Left, so one lane rises while the other falls. The module
 does not copy audio between lanes and does not create stereo separation from a
 mono input by itself.
 
+Changing MODE crossfades the Right lane's mono/stereo modulation relationship
+over approximately 10 ms. This prevents a mode change from producing an
+instantaneous VCA step while preserving the exact MONO and STEREO behavior
+after the transition completes.
+
 The implementation uses a paired phase relationship rather than independent
 free-running clocks, so the stereo relationship remains exact at every sample.
 The triangle is unipolar for VCA control and has a linear rise/fall without the
