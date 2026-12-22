@@ -3,6 +3,7 @@
 #include <stdint.h>
 
 #include "foundation_library/bitcrusher.h"
+#include "effect_fixture.h"
 
 static void test_defaults_and_silence(void)
 {
@@ -115,6 +116,62 @@ static void test_mix_level_and_descriptor(void)
     assert(foundation_library_bitcrusher_parameters[3].initial == 127);
 }
 
+static void test_shared_fixtures(void)
+{
+    FoundationLibraryStereoFixture input;
+    FoundationLibraryStereoFixture bypass;
+    FoundationLibraryStereoFixture before;
+    FoundationLibraryStereoFixture after;
+    FoundationLibraryStereoFixture isolation;
+    FoundationLibraryBitCrusher crusher;
+
+    assert(foundation_library_bitcrusher_effect.lane_contract
+        == FOUNDATION_LIBRARY_LANES_NO_CROSS_MIX);
+    foundation_library_fixture_signal(&input);
+    foundation_library_fixture_copy(&bypass, &input);
+    foundation_library_fixture_assert_bypass(&input, &bypass);
+
+    foundation_library_bitcrusher_init(&crusher, 48000u);
+    crusher.bits = 24u;
+    crusher.sample_hold = 1u;
+    foundation_library_fixture_copy(&before, &input);
+    foundation_library_bitcrusher_process(
+        &crusher, before.left, before.right,
+        FOUNDATION_LIBRARY_FIXTURE_FRAMES);
+    foundation_library_fixture_assert_bounded(&before);
+
+    foundation_library_bitcrusher_reset(&crusher);
+    crusher.bits = 24u;
+    crusher.sample_hold = 1u;
+    crusher.level = 0u;
+    foundation_library_fixture_copy(&after, &input);
+    foundation_library_bitcrusher_process(
+        &crusher, after.left, after.right,
+        FOUNDATION_LIBRARY_FIXTURE_FRAMES);
+    foundation_library_fixture_assert_changed(&before, &after);
+
+    foundation_library_bitcrusher_reset(&crusher);
+    crusher.bits = 1u;
+    crusher.sample_hold = 1u;
+    crusher.level = 127u;
+    foundation_library_fixture_copy(&after, &input);
+    foundation_library_bitcrusher_process(
+        &crusher, after.left, after.right,
+        FOUNDATION_LIBRARY_FIXTURE_FRAMES);
+    foundation_library_fixture_assert_changed(&before, &after);
+
+    foundation_library_fixture_zero(&isolation);
+    for (uint32_t index = 0; index < FOUNDATION_LIBRARY_FIXTURE_FRAMES; ++index)
+        isolation.left[index] = input.left[index];
+    foundation_library_bitcrusher_reset(&crusher);
+    crusher.bits = 24u;
+    crusher.sample_hold = 1u;
+    foundation_library_bitcrusher_process(
+        &crusher, isolation.left, isolation.right,
+        FOUNDATION_LIBRARY_FIXTURE_FRAMES);
+    foundation_library_fixture_assert_no_cross_mix(&isolation);
+}
+
 int main(void)
 {
     assert(foundation_library_bitcrusher_effect.parameter_count == 4u);
@@ -123,6 +180,7 @@ int main(void)
     test_range_staging_low_bits_and_saturation();
     test_rate_reduction_and_reset();
     test_mix_level_and_descriptor();
+    test_shared_fixtures();
     return 0;
 }
 

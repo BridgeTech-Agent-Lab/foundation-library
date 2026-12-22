@@ -3,6 +3,7 @@
 #include <stdint.h>
 
 #include "foundation_library/bassballs.h"
+#include "effect_fixture.h"
 
 static void test_silence_and_reset(void)
 {
@@ -40,6 +41,60 @@ static void test_dual_lane_response_and_distortion(void)
     foundation_library_bassballs_process(&balls, left, right, 32u);
 }
 
+static void test_shared_fixtures(void)
+{
+    FoundationLibraryStereoFixture input;
+    FoundationLibraryStereoFixture bypass;
+    FoundationLibraryStereoFixture before;
+    FoundationLibraryStereoFixture after;
+    FoundationLibraryStereoFixture isolation;
+    FoundationLibraryBassBalls balls;
+
+    assert(foundation_library_bassballs_effect.lane_contract
+        == FOUNDATION_LIBRARY_LANES_NO_CROSS_MIX);
+    foundation_library_fixture_signal(&input);
+    foundation_library_fixture_copy(&bypass, &input);
+    foundation_library_fixture_assert_bypass(&input, &bypass);
+
+    foundation_library_bassballs_init(&balls, 44100u);
+    balls.response = 0u;
+    balls.distortion = 0u;
+    foundation_library_fixture_copy(&before, &input);
+    foundation_library_bassballs_process(
+        &balls, before.left, before.right,
+        FOUNDATION_LIBRARY_FIXTURE_FRAMES);
+    foundation_library_fixture_assert_bounded(&before);
+
+    foundation_library_bassballs_reset(&balls);
+    balls.response = 127u;
+    balls.distortion = 1u;
+    foundation_library_fixture_copy(&after, &input);
+    foundation_library_bassballs_process(
+        &balls, after.left, after.right,
+        FOUNDATION_LIBRARY_FIXTURE_FRAMES);
+    foundation_library_fixture_assert_changed(&before, &after);
+
+    foundation_library_bassballs_reset(&balls);
+    balls.response = 127u;
+    balls.distortion = 0u;
+    foundation_library_fixture_copy(&after, &input);
+    foundation_library_bassballs_process(
+        &balls, after.left, after.right,
+        FOUNDATION_LIBRARY_FIXTURE_FRAMES);
+    foundation_library_fixture_assert_changed(&before, &after);
+
+    foundation_library_fixture_zero(&isolation);
+    for (uint32_t index = 0; index < FOUNDATION_LIBRARY_FIXTURE_FRAMES; ++index)
+        isolation.left[index] = input.left[index];
+    foundation_library_bassballs_reset(&balls);
+    balls.response = 75u;
+    balls.distortion = 1u;
+    foundation_library_bassballs_process(
+        &balls, isolation.left, isolation.right,
+        FOUNDATION_LIBRARY_FIXTURE_FRAMES);
+    foundation_library_fixture_assert_no_cross_mix(&isolation);
+}
+
 int main(void)
 {
     assert(foundation_library_bassballs_effect.parameter_count == 2u);
@@ -47,5 +102,6 @@ int main(void)
     assert(foundation_library_bassballs_parameters[1].initial == 1);
     test_silence_and_reset();
     test_dual_lane_response_and_distortion();
+    test_shared_fixtures();
     return 0;
 }

@@ -25,6 +25,10 @@ and user-facing parameter mapping.
 - Product workflows pin an exact Library commit or release tag.
 
 The general contract is defined in `include/foundation_library/effect.h`.
+The shared mono/stereo boundary and lane declarations are defined in
+`docs/dual-lane-contract.md`. The reusable host fixtures live in
+`tests/effect_fixture.h` and cover bypass, level/gain response, parameter
+changes, bounded output, reset, and stereo lane behavior.
 The canonical Bit Crusher behavior is defined in
 `docs/bitcrusher-contract.md`. The two BoarO-derived modules are explicitly
 experimental and are defined in `docs/germanium-od-contract.md` and

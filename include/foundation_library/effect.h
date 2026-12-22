@@ -23,6 +23,15 @@ typedef void (*FoundationLibraryResetFn)(void *state);
 typedef void (*FoundationLibraryProcessFn)(
     void *state, int32_t *left, int32_t *right, uint32_t frames);
 
+typedef enum {
+    /* The effect may share timing or control state between lanes, but it
+     * never mixes one lane's audio into the other lane's output. */
+    FOUNDATION_LIBRARY_LANES_NO_CROSS_MIX = 0u,
+    /* Reserved for intentionally linked stereo processors such as wideners,
+     * linked compressors, or cross-feed effects. */
+    FOUNDATION_LIBRARY_LANES_LINKED = 1u,
+} FoundationLibraryLaneContract;
+
 typedef struct {
     const char *id;
     const char *name;
@@ -32,6 +41,7 @@ typedef struct {
     FoundationLibraryInitFn init;
     FoundationLibraryResetFn reset;
     FoundationLibraryProcessFn process;
+    FoundationLibraryLaneContract lane_contract;
 } FoundationLibraryEffect;
 
 static inline int32_t foundation_library_clamp_audio(int64_t value)

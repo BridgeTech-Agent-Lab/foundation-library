@@ -136,6 +136,7 @@ static const FoundationLibraryEffect foundation_library_germanium_od_effect = {
     foundation_library_germanium_od_init,
     foundation_library_germanium_od_reset,
     foundation_library_germanium_od_process,
+    FOUNDATION_LIBRARY_LANES_NO_CROSS_MIX,
 };
 
 #endif

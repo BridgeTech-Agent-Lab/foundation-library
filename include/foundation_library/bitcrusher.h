@@ -261,6 +261,7 @@ static const FoundationLibraryEffect foundation_library_bitcrusher_effect = {
     foundation_library_bitcrusher_init,
     foundation_library_bitcrusher_reset,
     foundation_library_bitcrusher_process,
+    FOUNDATION_LIBRARY_LANES_NO_CROSS_MIX,
 };
 
 #endif
