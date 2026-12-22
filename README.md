@@ -1,42 +1,50 @@
 # Foundation Library
 
-Reusable, target-safe DSP effects for FM-1 instruments built on Foundation.
+Foundation Library is the shared effects library for FM-1 instruments.
 
-The Library is deliberately separate from Foundation. Foundation owns the
-effect-management shell and product UI; this repository owns reusable audio
-algorithms. Products explicitly select and pin the modules they use.
+It gives products one reusable home for effects that can be tested in
+Laboratory and then used by any FM-1 synth that needs them.
 
-## Initial scope
+## Current effects
 
-The first modules are dual-lane fixed-point effects extracted from current
-product prototypes: Bit Crusher from NRDLR, plus experimental Germanium OD and
-Bass Balls-style twin-filter models from BoarO. Each effect receives left and
-right lanes, even when the algorithm is mono-safe.
-The product owns bypass, ordering, wet/dry routing, persistence, modulation,
-and user-facing parameter mapping.
+- **Bit Crusher** — reduces bit depth and sample rate.
+- **Germanium OD** — adds light-to-medium overdrive.
+- **Bass Balls** — adds an envelope-driven twin-filter sound.
 
-## Contract
+These are audio modules, not standalone firmware or plug-ins. Each product
+chooses which effects to include and how to present them to the player.
 
-- C99-compatible, allocation-free processing.
-- Fixed-point `int32_t` audio samples with a signed 24-bit working range.
-- Bounded block processing with no unbounded loops.
-- Explicit reset and initialization callbacks.
-- No display, MIDI, storage, or Foundation-platform dependencies.
-- Product workflows pin an exact Library commit or release tag.
+## Mono and stereo
 
-The general contract is defined in `include/foundation_library/effect.h`.
-The shared mono/stereo boundary and lane declarations are defined in
-`docs/dual-lane-contract.md`. The reusable host fixtures live in
-`tests/effect_fixture.h` and cover bypass, level/gain response, parameter
-changes, bounded output, reset, and stereo lane behavior.
-The canonical Bit Crusher behavior is defined in
-`docs/bitcrusher-contract.md`. The two BoarO-derived modules are explicitly
-experimental and are defined in `docs/germanium-od-contract.md` and
-`docs/bassballs-contract.md`.
+Every effect supports separate left and right audio lanes. Mono products can
+send the same signal to both lanes, while stereo products can send different
+signals. The current effects preserve the separation between the two lanes.
 
-## Status
+## Audio precision
 
-Experimental. All modules require Laboratory validation before they are
-treated as stable releases. No product should consume these modules merely
-because a similarly named product effect exists.
+Inside the effects, audio uses an `int32_t` container with a signed 24-bit
+working range. This is internal DSP precision; it does not mean that the
+FM-1's physical or USB output is always 24-bit. The platform may use 16-bit or
+24-bit audio at its hardware and USB boundaries.
 
+## For firmware creators
+
+Products pin the Library version they use. The Library owns each effect's core
+audio behavior and parameter definitions. The product owns its controls,
+bypass, routing, modulation, presets, and user interface.
+
+Laboratory is used to validate new or revised effects before they are promoted
+to products.
+
+For technical details, see the [dual-lane contract](docs/dual-lane-contract.md)
+and the individual [effect contracts](docs/).
+
+## Credits and license
+
+Foundation Library was created by Haze Anderson with OpenAI Codex assistance
+under BridgeTech Dynamics. It is licensed under [MPL-2.0](LICENSE).
+
+The FM-1 platform is based on the open-source
+[fm1-base project](https://github.com/charlesvestal/fm1-base), created and
+maintained by Charles Vestal. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+for upstream notices.
