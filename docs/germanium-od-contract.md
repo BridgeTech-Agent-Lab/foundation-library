@@ -1,7 +1,7 @@
-# Experimental Germanium OD contract
+# Experimental Discontinued OD contract
 
 This module is a product-neutral Q23 port of BoarO's first behavioral
-Germanium OD model. It is an experimental reference, not a component-level
+Discontinued OD model. It is an experimental reference, not a component-level
 claim about the Electro-Harmonix pedal.
 
 The module processes left and right independently and owns no bypass state.

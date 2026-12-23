@@ -129,7 +129,7 @@ static const FoundationLibraryParameter
 
 static const FoundationLibraryEffect foundation_library_germanium_od_effect = {
     "germanium_od",
-    "Germanium OD",
+    "Discontinued OD",
     3u,
     foundation_library_germanium_od_parameters,
     (uint16_t)sizeof(FoundationLibraryGermaniumOd),

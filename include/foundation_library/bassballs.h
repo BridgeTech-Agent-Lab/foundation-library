@@ -164,7 +164,7 @@ static const FoundationLibraryParameter
 
 static const FoundationLibraryEffect foundation_library_bassballs_effect = {
     "bassballs",
-    "Bass Balls",
+    "Baseket Balls",
     2u,
     foundation_library_bassballs_parameters,
     (uint16_t)sizeof(FoundationLibraryBassBalls),

@@ -1,6 +1,6 @@
-# Experimental Bass Balls contract
+# Experimental Baseket Balls contract
 
-This module is a product-neutral Q23 port of BoarO's first Bass Balls-style
+This module is a product-neutral Q23 port of BoarO's first Baseket Balls-style
 behavioral model. It is intentionally not presented as a circuit-accurate
 model of the Electro-Harmonix pedal; Laboratory measurements and reference
 recordings are required before promotion.

@@ -30,7 +30,7 @@ Per-lane state is allowed. Shared timing or control state is also allowed when
 the effect contract says so; for example, Bit Crusher shares its sample-hold
 clock and adaptive range gain while quantizing the two lanes separately.
 
-This is the contract used by Bit Crusher, Germanium OD, and Bass Balls.
+This is the contract used by Bit Crusher, Discontinued OD, and Baseket Balls.
 
 ### `FOUNDATION_LIBRARY_LANES_LINKED`
 

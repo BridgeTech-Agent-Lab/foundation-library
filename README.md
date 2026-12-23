@@ -8,8 +8,8 @@ Laboratory and then used by any FM-1 synth that needs them.
 ## Current effects
 
 - **Bit Crusher** — reduces bit depth and sample rate.
-- **Germanium OD** — adds light-to-medium overdrive.
-- **Bass Balls** — adds an envelope-driven twin-filter sound.
+- **Discontinued OD** — adds light-to-medium overdrive.
+- **Baseket Balls** — adds an envelope-driven twin-filter sound.
 - **Stereo Tremolo** — modulates Left and Right with linked triangle VCAs.
 - **Killer Bee Filter** — a Wasp-family-inspired nonlinear multimode filter.
 
@@ -36,11 +36,14 @@ audio behavior and parameter definitions. The product owns its controls,
 bypass, routing, modulation, presets, and user interface.
 
 Laboratory is used to validate new or revised effects before they are promoted
-to products.
+to products. Its effect roster is intentionally changeable; it is a
+development workbench, not a permanent effects product.
 
 For technical details, see the [dual-lane contract](docs/dual-lane-contract.md)
 and the individual [effect contracts](docs/), including the
-[Killer Bee filter contract](docs/killer-bee-filter-contract.md).
+[Killer Bee filter contract](docs/killer-bee-filter-contract.md). The planned
+[test and analysis tooling](docs/future-test-and-analysis.md) is tracked
+separately from the runtime effect contract.
 
 ## Credits and license
 
