@@ -17,6 +17,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build
+          cc -std=c99 -Wall -Wextra -Werror -Iinclude -Itests \
+            tests/audio_analysis_test.c -o build/audio_analysis_test
+          build/audio_analysis_test
           cc -std=c99 -Wall -Wextra -Werror -Iinclude \
             tests/bitcrusher_test.c -o build/bitcrusher_test
           build/bitcrusher_test

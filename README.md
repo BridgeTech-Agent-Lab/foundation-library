@@ -39,11 +39,11 @@ Laboratory is used to validate new or revised effects before they are promoted
 to products. Its effect roster is intentionally changeable; it is a
 development workbench, not a permanent effects product.
 
-For technical details, see the [dual-lane contract](docs/dual-lane-contract.md)
-and the individual [effect contracts](docs/), including the
-[Killer Bee filter contract](docs/killer-bee-filter-contract.md). The planned
-[test and analysis tooling](docs/future-test-and-analysis.md) is tracked
-separately from the runtime effect contract.
+For technical details, see the [dual-lane contract](docs/dual-lane-contract.md),
+the [test and analysis fixtures](docs/future-test-and-analysis.md), and the
+individual [effect contracts](docs/), including the [Killer Bee filter
+contract](docs/killer-bee-filter-contract.md). These test tools are separate
+from the runtime effect contract.
 
 ## Credits and license
 
