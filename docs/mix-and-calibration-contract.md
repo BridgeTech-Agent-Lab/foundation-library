@@ -18,6 +18,27 @@ Foundation Library range `0..127`:
 or product-level output trim must own gain changes. Products own bypass and
 may bypass an effect without mutating its state.
 
+### Bass-effect research note
+
+For bass-oriented distortion, compression, and filter effects, a dry blend is
+often a preservation control rather than merely an intensity control. The dry
+path retains fundamental and transient information that a nonlinear or
+frequency-selective wet path may remove. In that sense, reducing `MIX` can
+make the *effect* less dominant while making the instrument more usable.
+
+This is a strong design principle, not a universal claim that every bass
+version differs from its guitar counterpart only by MIX. Manufacturer
+documentation also shows other common changes: wet/dry frequency shaping,
+crossovers, input pads, EQ, headroom, and bass-specific voicing. The Library
+must therefore test both the wet path and the preserved dry path rather than
+assuming that MIX alone solves bass translation.
+
+Useful references:
+
+- [Radial Bassbone OD manual](https://www.radialeng.com/wp-content/uploads/2018/04/BassboneOD-UserGuide.pdf), which describes MIX as a way to retain dry fundamentals when an effect reduces bass content.
+- [Electro-Harmonix Deluxe Bass Big Muff manual](https://www.ehx.com/wp-content/uploads/2020/10/deluxe-bass-big-muff-pi-manual.pdf), which documents Blend as the mix between effect and dry signals and separately describes bass-oriented tone shaping.
+- [BOSS effects-chain guidance](https://articles.boss.info/order-of-operation-a-guide-to-bass-effects-signal-chain/), which describes blend as a way to preserve low end and punch and notes frequency-selective dry/wet shaping.
+
 The current explicit-MIX modules are Bit Crusher, Stereo Tremolo, and Killer
 Bee Filter. Discontinued OD and Baseket Balls currently have no public MIX
 parameter; they are treated as full-wet processors at their effect boundary.
