@@ -28,3 +28,17 @@ audio and does not claim that the FM-1 is a certified measurement instrument.
 The public names are product-neutral. The existing internal module identifiers
 and header filenames remain stable for compatibility: `germanium_od` provides
 Discontinued OD and `bassballs` provides Baseket Balls.
+
+## Future sound-model roadmap
+
+- Define and test a `100% MIX` contract for every effect so full wet operation
+  is predictable and does not accidentally retain dry signal.
+- Add maintainer-facing trimpot parameters on a second effect-development
+  page. Decide later whether those calibration values are volatile, stored in
+  versioned product persistence, or compiled as effect defaults.
+- Research period-component behavior before modeling it: germanium transistor
+  gain, leakage, and temperature response; germanium diode forward voltage;
+  carbon-composition resistor excess noise; and the dielectric, loss, and
+  voltage-dependent behavior of PP, PET, PPS, PEN, and PTFE film capacitors.
+  The claim that film-capacitor choice is critical to filter behavior remains
+  an evidence question, not a settled contract.
