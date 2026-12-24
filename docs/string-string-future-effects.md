@@ -43,6 +43,8 @@ product will own its page layout, presets, routing, and player-facing names.
 
 ### 1. Research the reference family
 
+- Start with the [Firmware Hub string-machine research](string-machine-firmware-hub-research.md)
+  and refresh its catalog snapshot before release decisions.
 - Build a comparison table for the eight historical instruments: section
   structure, register choices, envelope shape, ensemble behavior, stereo
   character, and interface affordances.
