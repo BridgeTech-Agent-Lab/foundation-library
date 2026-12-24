@@ -33,6 +33,14 @@ crossovers, input pads, EQ, headroom, and bass-specific voicing. The Library
 must therefore test both the wet path and the preserved dry path rather than
 assuming that MIX alone solves bass translation.
 
+The player-facing symptom is often described more plainly: “it takes away the
+THUNDER.” Treat that as a real acceptance criterion. It may indicate loss of
+the fundamental, transient punch, dynamic headroom, or phase-coherent low end,
+not merely a lower frequency-response curve. A bass-oriented effect should
+therefore be evaluated with low-frequency level, transient peak, and dry/wet
+phase checks alongside listening tests. The goal is to preserve the weight and
+authority of the instrument while adding the effect's character.
+
 Useful references:
 
 - [Radial Bassbone OD manual](https://www.radialeng.com/wp-content/uploads/2018/04/BassboneOD-UserGuide.pdf), which describes MIX as a way to retain dry fundamentals when an effect reduces bass content.
