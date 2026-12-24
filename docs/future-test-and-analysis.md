@@ -25,17 +25,19 @@ The FM-1 capture and WAV/spectrogram summary workflow remains future workbench
 tooling. The current fixture layer is not a requirement for bit-for-bit golden
 audio and does not claim that the FM-1 is a certified measurement instrument.
 
+The current MIX and maintainer-calibration contract is documented in
+[`mix-and-calibration-contract.md`](mix-and-calibration-contract.md).
+
 The public names are product-neutral. The existing internal module identifiers
 and header filenames remain stable for compatibility: `germanium_od` provides
 Discontinued OD and `bassballs` provides Baseket Balls.
 
 ## Future sound-model roadmap
 
-- Define and test a `100% MIX` contract for every effect so full wet operation
-  is predictable and does not accidentally retain dry signal.
-- Add maintainer-facing trimpot parameters on a second effect-development
-  page. Decide later whether those calibration values are volatile, stored in
-  versioned product persistence, or compiled as effect defaults.
+- Extend the full-wet MIX fixtures to every effect as public MIX controls are
+  added or audited.
+- Implement the separate maintainer-facing trimpot metadata and DEV page after
+  the volatile-reset design is approved in the contract.
 - Research period-component behavior before modeling it: germanium transistor
   gain, leakage, and temperature response; germanium diode forward voltage;
   carbon-composition resistor excess noise; and the dielectric, loss, and
