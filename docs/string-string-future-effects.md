@@ -41,8 +41,19 @@ product will own its page layout, presets, routing, and player-facing names.
 
 ## Proposed string-string work sequence
 
-### 1. Establish the sound contract
+### 1. Research the reference family
 
+- Build a comparison table for the eight historical instruments: section
+  structure, register choices, envelope shape, ensemble behavior, stereo
+  character, and interface affordances.
+- Separate shared string-machine traits from details unique to one model.
+- Use recordings, manuals, service information, and available hands-on
+  evidence as references; do not promise circuit-level emulation.
+
+### 2. Establish the sound contract
+
+- Extract the shared musical traits from the research before choosing the
+  product's oscillator, envelope, registration, and modulation architecture.
 - Decide whether the first revision is a true multi-note string machine or a
   resource-bounded layered single-voice instrument with chord-friendly MIDI
   behavior.
@@ -52,15 +63,6 @@ product will own its page layout, presets, routing, and player-facing names.
   safety contract.
 - Measure target CPU, RAM, flash, and polyphony/voice limits before committing
   to a dense voice architecture.
-
-### 2. Research the reference family
-
-- Build a comparison table for the eight historical instruments: section
-  structure, register choices, envelope shape, ensemble behavior, stereo
-  character, and interface affordances.
-- Separate shared string-machine traits from details unique to one model.
-- Use recordings, manuals, service information, and available hands-on
-  evidence as references; do not promise circuit-level emulation.
 
 ### 3. Build the Library effects independently
 
