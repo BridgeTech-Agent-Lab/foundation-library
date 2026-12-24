@@ -1,7 +1,7 @@
 # String-string: future Library effects and product plan
 
-`string-string` is the working name for a future FM-1 string-machine
-instrument. The name is provisional. The product will draw from the character
+The Elk is the current FM-1 string-machine implementation; `string-string` was
+its earlier working name. The product draws from the character
 and interface history of the Roland VP-330 (without its vocoder), Solina String
 Ensemble, Roland RS-202, Logan String Melody, Korg Polyphonic Ensemble S,
 Crumar Orchestrator, Eminent 310, and Freeman String Symphonizer.
@@ -29,8 +29,11 @@ effect will ship in the first product:
   modulated delay voices and stable stereo spread.
   - Reference behavior: Mr Black Double Chorus-inspired width and the lush
     ensemble character associated with classic string machines.
-- [ ] Investigate a larger multi-voice ensemble/spatial effect inspired by the
-  Synthoma Elkorus after the simpler chorus/ensemble contract is proven.
+- [x] Build and hardware-test a product-local Elkorus-inspired multi-voice
+  ensemble prototype in The Elk, with three modulated delay lines, stereo
+  placement, wet/dry smoothing, safe interpolation, and bounded wet gain.
+- [ ] Promote the proven Ensemble behavior into a reusable Library contract
+  only after its controls, resource cost, and artifact behavior are stable.
 - [ ] Add mono/stereo fixtures for modulation depth, feedback bounds, phase
   continuity, bypass, lane isolation, and stereo correlation.
 - [ ] Add repeatable WAV/spectrogram procedures for comparing slow modulation,
@@ -84,6 +87,11 @@ product will own its page layout, presets, routing, and player-facing names.
   literal brand or circuit clone.
 - Record safe defaults and document any settling or mode-transition behavior.
 
+The Elk deliberately skipped a first-pass Laboratory promotion for its
+Elkorus prototype so the product could reach hardware quickly. That is an
+exception for this experiment, not a change to the normal Library → Laboratory
+→ product workflow.
+
 ### 5. Bootstrap the product on Foundation
 
 - Create the product from the hardened Foundation starter.
@@ -93,6 +101,9 @@ product will own its page layout, presets, routing, and player-facing names.
   sections, registration, ensemble character, and output level.
 - Keep presets and effect routing explicit; do not hide essential behavior in
   undocumented magic values.
+
+The Elk bootstrap is complete through the first hardware candidate. Its
+remaining work is refinement and release validation, not repository creation.
 
 ### 6. Presets and release validation
 
