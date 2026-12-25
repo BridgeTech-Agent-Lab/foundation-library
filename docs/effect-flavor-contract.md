@@ -33,6 +33,14 @@ end. Dry blend, frequency-selective crossover, input headroom, and voicing are
 candidate tools; the design must be measured and auditioned before it is
 called bass-oriented.
 
+This is a design criterion, not a prohibition. Baseket Balls is an intentional
+exception: it may trade some fundamental weight for a talking, resonant voice.
+That trade is valid when it is musically expressive and controllable. The
+Library must preserve the distinction between an accidental loss of thunder and
+an intentional timbral transformation. Music is subjective; the contract
+should describe the choice and test its boundaries, not declare one universal
+correct sound.
+
 The MIX contract and supporting research are documented in
 [`mix-and-calibration-contract.md`](mix-and-calibration-contract.md).
 
