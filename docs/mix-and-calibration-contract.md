@@ -53,6 +53,28 @@ parameter; they are treated as full-wet processors at their effect boundary.
 Adding a public MIX control to either module is a separate compatibility and
 sound-design decision because it changes product parameter mappings.
 
+## Hardware-source MIX audit
+
+The FM-1 Library policy is intentionally simpler than the hardware landscape:
+our effects are full-wet at the Library boundary unless a future contract
+explicitly says otherwise. That is a design choice, not a claim that the
+reference hardware never offers blending.
+
+| Library effect | Hardware reference | MIX/BLEND finding |
+|---|---|---|
+| Bit Crusher | Red Panda Bitcrusher | Has an explicit Wet/Dry Mix control. |
+| Discontinued OD | Electro-Harmonix Germanium OD | No MIX control; Gain, Bias, and Volts are the documented controls, with true bypass. |
+| Baseket Balls | Electro-Harmonix Bassballs | No global MIX control; Response and distortion are the documented effect controls, with true bypass. |
+| Killer Bee Filter | Doepfer A-124 Wasp Filter | Has a `Mix`, but it crossfades LP/HP content to form LP, notch, and HP; it is not a dry/wet blend. |
+| Stereo Tremolo | Seymour Duncan Shape Shifter, as a stereo tremolo reference | DEPTH explicitly blends dry and wet tremolo. This is a reference point, not a claim that our simple tremolo is a clone. |
+| Elkorus-inspired model | Synthoma élkorus v3 | No single global MIX is documented; the three delay lines have separate level, EQ, and pan controls, plus input gain. |
+
+This audit exposes one implementation decision to revisit: the Library's
+Killer Bee `MIX` currently means dry/wet, while the Doepfer reference uses
+`Mix` for LP/HP mode balance and our module already has a separate `MODE`.
+Until that decision is made, products must treat the Library parameter map as
+the FM-1 contract rather than implying circuit-control equivalence.
+
 Every new effect with a public MIX control must expose the same endpoint
 metadata and receive a fixture for both endpoints. `MIX=127` must be tested
 against the module's wet path, not merely against a changed-output heuristic.
