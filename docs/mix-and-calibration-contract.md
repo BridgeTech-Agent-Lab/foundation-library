@@ -34,9 +34,35 @@ trimpot exists to give products a consistent calibration path without changing
 the default full-wet behavior. Baseket Balls remains a full-wet processor
 without a MIX trimpot for now.
 
-The trimpots will be presented on a dedicated behind-the-scenes page. Its
-entry and exit button gestures are intentionally deferred until the page is
-implemented and tested; `SELECT` is a candidate, not a decision.
+The trimpots are presented on a dedicated `FX CAL` page. The approved default
+product integration is:
+
+- `SEL` enters `FX CAL` from a normal FX page when the selected effect has
+  calibration parameters;
+- `SEL` advances through the selected effect's calibration pages;
+- `FX` returns to that effect's normal FX page;
+- `HOME` exits the FX family from either view;
+- effects without calibration parameters leave `SEL` inactive on their normal
+  FX page.
+
+The default first-page layout is:
+
+```text
+FX CAL                 1 / 1   HOME EXIT
+Effect Name
+
+CONTROL TRIMPOT
+127                    unit
+
+SEL: NEXT CALIBRATE
+FX: NORMAL FX PAGE
+```
+
+The page must remove redundant explanatory text such as `TRIMPOT INTERNAL`.
+The selected calibration control name is suffixed with `TRIMPOT`, and the
+page indicator remains present for consistency even when there is only one
+calibration page. This is the default for new products; existing products may
+adopt it during their next planned UI iteration.
 
 ### Bass-effect research note
 

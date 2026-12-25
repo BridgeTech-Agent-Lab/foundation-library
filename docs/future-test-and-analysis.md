@@ -36,9 +36,9 @@ Discontinued OD and `bassballs` provides Baseket Balls.
 
 - Complete the full-wet migration tests and move legacy MIX fields into the
   separate maintainer-facing trimpot metadata.
-- Implement the trimpot DEV page. The Library now provides the metadata and
-  volatile reset behavior; its entry and exit gestures remain a product UI
-  decision and are intentionally not part of the Library DSP contract.
+- Integrate the approved `FX CAL` product page wherever an effect exposes
+  calibration metadata. The Library provides the metadata and volatile reset
+  behavior; products own the page rendering and button gestures.
 - Research period-component behavior before modeling it: germanium transistor
   gain, leakage, and temperature response; germanium diode forward voltage;
   carbon-composition resistor excess noise; and the dielectric, loss, and
