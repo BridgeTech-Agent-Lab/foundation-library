@@ -179,6 +179,7 @@ static inline void foundation_library_killer_bee_filter_reset(void *state)
 
     if (!filter)
         return;
+    filter->mix = FOUNDATION_LIBRARY_MIX_FULL;
     filter->low[0] = 0;
     filter->low[1] = 0;
     filter->band[0] = 0;
@@ -215,6 +216,17 @@ static const FoundationLibraryParameter
          FOUNDATION_LIBRARY_KILLER_BEE_FILTER_MAX_MIX, 127},
     };
 
+static const FoundationLibraryCalibrationParameter
+    foundation_library_killer_bee_filter_calibration_parameters[] = {
+        {"mix", "MIX", "dry/wet", FOUNDATION_LIBRARY_MIX_DRY,
+         FOUNDATION_LIBRARY_MIX_FULL, FOUNDATION_LIBRARY_MIX_FULL},
+    };
+
+static const FoundationLibraryCalibrationDescriptor
+    foundation_library_killer_bee_filter_calibration = {
+        1u, foundation_library_killer_bee_filter_calibration_parameters,
+    };
+
 static const FoundationLibraryEffect foundation_library_killer_bee_filter_effect = {
     "killer_bee_filter",
     "Killer Bee Filter",
@@ -225,6 +237,7 @@ static const FoundationLibraryEffect foundation_library_killer_bee_filter_effect
     foundation_library_killer_bee_filter_reset,
     foundation_library_killer_bee_filter_process,
     FOUNDATION_LIBRARY_LANES_NO_CROSS_MIX,
+    &foundation_library_killer_bee_filter_calibration,
 };
 
 #endif

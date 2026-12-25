@@ -6,6 +6,7 @@
 
 enum {
     FOUNDATION_LIBRARY_MAX_PARAMETERS = 4u,
+    FOUNDATION_LIBRARY_MAX_CALIBRATION_PARAMETERS = 4u,
     FOUNDATION_LIBRARY_AUDIO_BITS = 24u,
     FOUNDATION_LIBRARY_AUDIO_MAX = 0x7FFFFF,
     FOUNDATION_LIBRARY_MIX_DRY = 0u,
@@ -19,6 +20,20 @@ typedef struct {
     int32_t maximum;
     int32_t initial;
 } FoundationLibraryParameter;
+
+typedef struct {
+    const char *id;
+    const char *name;
+    const char *unit;
+    int32_t minimum;
+    int32_t maximum;
+    int32_t initial;
+} FoundationLibraryCalibrationParameter;
+
+typedef struct {
+    uint8_t parameter_count;
+    const FoundationLibraryCalibrationParameter *parameters;
+} FoundationLibraryCalibrationDescriptor;
 
 typedef void (*FoundationLibraryInitFn)(void *state, uint32_t sample_rate);
 typedef void (*FoundationLibraryResetFn)(void *state);
@@ -44,6 +59,7 @@ typedef struct {
     FoundationLibraryResetFn reset;
     FoundationLibraryProcessFn process;
     FoundationLibraryLaneContract lane_contract;
+    const FoundationLibraryCalibrationDescriptor *calibration;
 } FoundationLibraryEffect;
 
 static inline int32_t foundation_library_clamp_audio(int64_t value)
@@ -57,6 +73,18 @@ static inline int32_t foundation_library_clamp_audio(int64_t value)
 
 static inline int32_t foundation_library_clamp_parameter(
     const FoundationLibraryParameter *parameter, int32_t value)
+{
+    if (!parameter)
+        return value;
+    if (value < parameter->minimum)
+        return parameter->minimum;
+    if (value > parameter->maximum)
+        return parameter->maximum;
+    return value;
+}
+
+static inline int32_t foundation_library_clamp_calibration_parameter(
+    const FoundationLibraryCalibrationParameter *parameter, int32_t value)
 {
     if (!parameter)
         return value;

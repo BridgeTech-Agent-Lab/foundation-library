@@ -172,6 +172,7 @@ static const FoundationLibraryEffect foundation_library_bassballs_effect = {
     foundation_library_bassballs_reset,
     foundation_library_bassballs_process,
     FOUNDATION_LIBRARY_LANES_NO_CROSS_MIX,
+    0,
 };
 
 #endif

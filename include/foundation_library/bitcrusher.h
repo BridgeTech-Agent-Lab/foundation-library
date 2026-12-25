@@ -156,6 +156,7 @@ static inline void foundation_library_bitcrusher_reset(void *state)
         (FoundationLibraryBitCrusher *)state;
     if (!crusher)
         return;
+    crusher->mix = FOUNDATION_LIBRARY_MIX_FULL;
     crusher->hold_phase = 0u;
     crusher->held_left = 0;
     crusher->held_right = 0;
@@ -252,6 +253,17 @@ static const FoundationLibraryParameter
          FOUNDATION_LIBRARY_BITCRUSHER_MAX_LEVEL, 127},
     };
 
+static const FoundationLibraryCalibrationParameter
+    foundation_library_bitcrusher_calibration_parameters[] = {
+        {"mix", "MIX", "dry/wet", FOUNDATION_LIBRARY_MIX_DRY,
+         FOUNDATION_LIBRARY_MIX_FULL, FOUNDATION_LIBRARY_MIX_FULL},
+    };
+
+static const FoundationLibraryCalibrationDescriptor
+    foundation_library_bitcrusher_calibration = {
+        1u, foundation_library_bitcrusher_calibration_parameters,
+    };
+
 static const FoundationLibraryEffect foundation_library_bitcrusher_effect = {
     "bitcrusher",
     "Bit Crusher",
@@ -262,6 +274,7 @@ static const FoundationLibraryEffect foundation_library_bitcrusher_effect = {
     foundation_library_bitcrusher_reset,
     foundation_library_bitcrusher_process,
     FOUNDATION_LIBRARY_LANES_NO_CROSS_MIX,
+    &foundation_library_bitcrusher_calibration,
 };
 
 #endif

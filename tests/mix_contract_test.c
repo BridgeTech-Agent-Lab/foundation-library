@@ -32,6 +32,50 @@ static void assert_full_wet_mix(const FoundationLibraryEffect *effect)
 static void assert_no_public_mix(const FoundationLibraryEffect *effect)
 {
     assert(find_parameter(effect, "MIX") == 0);
+    assert(effect->calibration == 0);
+}
+
+static void assert_mix_calibration(
+    const FoundationLibraryEffect *effect)
+{
+    const FoundationLibraryCalibrationDescriptor *calibration =
+        effect->calibration;
+    const FoundationLibraryCalibrationParameter *mix;
+
+    assert(calibration != 0);
+    assert(calibration->parameter_count == 1u);
+    mix = &calibration->parameters[0];
+    assert(strcmp(mix->id, "mix") == 0);
+    assert(strcmp(mix->name, "MIX") == 0);
+    assert(mix->minimum == (int32_t)FOUNDATION_LIBRARY_MIX_DRY);
+    assert(mix->maximum == (int32_t)FOUNDATION_LIBRARY_MIX_FULL);
+    assert(mix->initial == (int32_t)FOUNDATION_LIBRARY_MIX_FULL);
+    assert(foundation_library_clamp_calibration_parameter(
+               mix, -1) == (int32_t)FOUNDATION_LIBRARY_MIX_DRY);
+    assert(foundation_library_clamp_calibration_parameter(
+               mix, 128) == (int32_t)FOUNDATION_LIBRARY_MIX_FULL);
+}
+
+static void test_mix_trimpot_reset(void)
+{
+    FoundationLibraryBitCrusher crusher;
+    FoundationLibraryTremolo tremolo;
+    FoundationLibraryKillerBeeFilter filter;
+
+    foundation_library_bitcrusher_init(&crusher, 44100u);
+    crusher.mix = FOUNDATION_LIBRARY_MIX_DRY;
+    foundation_library_bitcrusher_reset(&crusher);
+    assert(crusher.mix == FOUNDATION_LIBRARY_MIX_FULL);
+
+    foundation_library_tremolo_init(&tremolo, 44100u);
+    tremolo.mix = FOUNDATION_LIBRARY_MIX_DRY;
+    foundation_library_tremolo_reset(&tremolo);
+    assert(tremolo.mix == FOUNDATION_LIBRARY_MIX_FULL);
+
+    foundation_library_killer_bee_filter_init(&filter, 44100u);
+    filter.mix = FOUNDATION_LIBRARY_MIX_DRY;
+    foundation_library_killer_bee_filter_reset(&filter);
+    assert(filter.mix == FOUNDATION_LIBRARY_MIX_FULL);
 }
 
 int main(void)
@@ -39,6 +83,10 @@ int main(void)
     assert_full_wet_mix(&foundation_library_bitcrusher_effect);
     assert_full_wet_mix(&foundation_library_tremolo_effect);
     assert_full_wet_mix(&foundation_library_killer_bee_filter_effect);
+    assert_mix_calibration(&foundation_library_bitcrusher_effect);
+    assert_mix_calibration(&foundation_library_tremolo_effect);
+    assert_mix_calibration(&foundation_library_killer_bee_filter_effect);
+    test_mix_trimpot_reset();
 
     /* These modules currently have no public wet/dry control. They remain
      * full-wet processors at their effect boundary; products own bypass. */

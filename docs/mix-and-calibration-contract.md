@@ -114,13 +114,17 @@ part of this first contract. If a calibration is proven valuable, a later
 revision can add versioned persistence with migration and an explicit factory
 reset path.
 
-The Library should expose calibration metadata separately from public player
-parameters when this is implemented. The product must be able to enumerate
-the DEV controls without changing the stable public parameter IDs.
+The Library now exposes calibration metadata separately from public player
+parameters through `FoundationLibraryCalibrationDescriptor`. A product can
+enumerate DEV controls without changing the stable public parameter IDs. The
+player-facing migration remains a product integration step: existing public
+descriptors are retained for snapshot compatibility until each product stops
+rendering the legacy MIX entry.
 
 ## Required tests before implementation
 
-Before adding a trimpot to an effect, the host fixture should demonstrate:
+Before adding or exposing a trimpot to an effect, the host fixture should
+demonstrate:
 
 1. public MIX endpoint behavior;
 2. bounded output at every calibration endpoint;

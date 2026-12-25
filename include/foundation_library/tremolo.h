@@ -104,6 +104,7 @@ static inline void foundation_library_tremolo_reset(void *state)
         (FoundationLibraryTremolo *)state;
 
     if (tremolo) {
+        tremolo->mix = FOUNDATION_LIBRARY_MIX_FULL;
         tremolo->phase = 0u;
         tremolo->mode_blend_q16 = tremolo->mode ==
             FOUNDATION_LIBRARY_TREMOLO_MODE_STEREO ? 65536u : 0u;
@@ -177,6 +178,17 @@ static const FoundationLibraryParameter
          FOUNDATION_LIBRARY_TREMOLO_MODE_MONO},
     };
 
+static const FoundationLibraryCalibrationParameter
+    foundation_library_tremolo_calibration_parameters[] = {
+        {"mix", "MIX", "dry/wet", FOUNDATION_LIBRARY_MIX_DRY,
+         FOUNDATION_LIBRARY_MIX_FULL, FOUNDATION_LIBRARY_MIX_FULL},
+    };
+
+static const FoundationLibraryCalibrationDescriptor
+    foundation_library_tremolo_calibration = {
+        1u, foundation_library_tremolo_calibration_parameters,
+    };
+
 static const FoundationLibraryEffect foundation_library_tremolo_effect = {
     "tremolo",
     "Stereo Tremolo",
@@ -187,6 +199,7 @@ static const FoundationLibraryEffect foundation_library_tremolo_effect = {
     foundation_library_tremolo_reset,
     foundation_library_tremolo_process,
     FOUNDATION_LIBRARY_LANES_LINKED,
+    &foundation_library_tremolo_calibration,
 };
 
 #endif
