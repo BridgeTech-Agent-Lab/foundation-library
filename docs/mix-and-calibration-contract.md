@@ -4,7 +4,13 @@ Status: first shared contract pass.
 
 ## Public MIX
 
-When an effect exposes a public `MIX` parameter, it is normalized to the
+The current implementation exposes `MIX` on several effects, but the approved
+product direction is to migrate those controls out of the player-facing
+parameter list and into internal calibration trimpots. Until that migration is
+implemented, the existing parameter IDs remain unchanged for snapshot
+compatibility.
+
+When an effect exposes a `MIX` parameter or trimpot, it is normalized to the
 Foundation Library range `0..127`:
 
 - `0` (`FOUNDATION_LIBRARY_MIX_DRY`) is fully dry/bypassed at the effect
@@ -17,6 +23,18 @@ Foundation Library range `0..127`:
 `MIX` is a routing blend, not a post-effect volume control. A separate `LEVEL`
 or product-level output trim must own gain changes. Products own bypass and
 may bypass an effect without mutating its state.
+
+### Approved trimpot direction
+
+Bit Crusher, Stereo Tremolo, and Killer Bee Filter will retain their internal
+MIX behavior as maintainer-only trimpots, initialized to full wet. Their MIX
+controls will not be presented as player controls once the migration is
+implemented. Discontinued OD and Baseket Balls already have no public MIX
+parameter and need no MIX-to-trimpot migration.
+
+The trimpots will be presented on a dedicated behind-the-scenes page. Its
+entry and exit button gestures are intentionally deferred until the page is
+implemented and tested; `SELECT` is a candidate, not a decision.
 
 ### Bass-effect research note
 
@@ -50,8 +68,8 @@ Useful references:
 The current explicit-MIX modules are Bit Crusher, Stereo Tremolo, and Killer
 Bee Filter. Discontinued OD and Baseket Balls currently have no public MIX
 parameter; they are treated as full-wet processors at their effect boundary.
-Adding a public MIX control to either module is a separate compatibility and
-sound-design decision because it changes product parameter mappings.
+Adding a public MIX control to either module is not part of the approved
+direction because it would weaken the full-wet player contract.
 
 ## Hardware-source MIX audit
 

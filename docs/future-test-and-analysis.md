@@ -34,10 +34,10 @@ Discontinued OD and `bassballs` provides Baseket Balls.
 
 ## Future sound-model roadmap
 
-- Extend the full-wet MIX fixtures to every effect as public MIX controls are
-  added or audited.
-- Implement the separate maintainer-facing trimpot metadata and DEV page after
-  the volatile-reset design is approved in the contract.
+- Complete the full-wet migration tests and move legacy MIX fields into the
+  separate maintainer-facing trimpot metadata.
+- Implement the trimpot DEV page. Its entry and exit gestures remain a product
+  UI decision and are intentionally not part of the Library DSP contract.
 - Research period-component behavior before modeling it: germanium transistor
   gain, leakage, and temperature response; germanium diode forward voltage;
   carbon-composition resistor excess noise; and the dielectric, loss, and
