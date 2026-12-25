@@ -41,7 +41,9 @@ development workbench, not a permanent effects product.
 
 For technical details, see the [dual-lane contract](docs/dual-lane-contract.md),
 the [effect flavor contract](docs/effect-flavor-contract.md), the [test and
-analysis fixtures](docs/future-test-and-analysis.md), and the individual
+analysis fixtures](docs/future-test-and-analysis.md), the
+[component-behavior research notes](docs/component-behavior-research.md), and
+the individual
 [effect contracts](docs/), including the [Killer Bee filter
 contract](docs/killer-bee-filter-contract.md). The future phaser,
 flanger, and chorus/ensemble roadmap for the `string-string` instrument is in
