@@ -29,12 +29,6 @@ static void assert_full_wet_mix(const FoundationLibraryEffect *effect)
     assert(mix->initial == (int32_t)FOUNDATION_LIBRARY_MIX_FULL);
 }
 
-static void assert_no_public_mix(const FoundationLibraryEffect *effect)
-{
-    assert(find_parameter(effect, "MIX") == 0);
-    assert(effect->calibration == 0);
-}
-
 static void assert_mix_calibration(
     const FoundationLibraryEffect *effect)
 {
@@ -60,6 +54,7 @@ static void test_mix_trimpot_reset(void)
 {
     FoundationLibraryBitCrusher crusher;
     FoundationLibraryGermaniumOd od;
+    FoundationLibraryBassBalls balls;
     FoundationLibraryTremolo tremolo;
     FoundationLibraryKillerBeeFilter filter;
 
@@ -82,6 +77,11 @@ static void test_mix_trimpot_reset(void)
     filter.mix = FOUNDATION_LIBRARY_MIX_DRY;
     foundation_library_killer_bee_filter_reset(&filter);
     assert(filter.mix == FOUNDATION_LIBRARY_MIX_FULL);
+
+    foundation_library_bassballs_init(&balls, 44100u);
+    balls.mix = FOUNDATION_LIBRARY_MIX_DRY;
+    foundation_library_bassballs_reset(&balls);
+    assert(balls.mix == FOUNDATION_LIBRARY_MIX_FULL);
 }
 
 int main(void)
@@ -94,9 +94,7 @@ int main(void)
     assert_mix_calibration(&foundation_library_killer_bee_filter_effect);
     test_mix_trimpot_reset();
 
-    /* This module currently has no public wet/dry control. It remains a
-     * full-wet processor at its effect boundary; products own bypass. */
-    assert_no_public_mix(&foundation_library_bassballs_effect);
+    assert_mix_calibration(&foundation_library_bassballs_effect);
     assert_mix_calibration(&foundation_library_germanium_od_effect);
     return 0;
 }

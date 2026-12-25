@@ -18,6 +18,7 @@ enum {
 typedef struct {
     uint8_t response;
     uint8_t distortion;
+    uint8_t mix;
     uint32_t envelope[2];
     int32_t low[2][2];
     int32_t band[2][2];
@@ -67,6 +68,7 @@ static inline int32_t foundation_library_bassballs_filter(
 static inline int32_t foundation_library_bassballs_process_sample(
     FoundationLibraryBassBalls *balls, uint32_t lane, int32_t sample)
 {
+    int32_t dry_sample = sample;
     uint32_t level = foundation_library_bassballs_abs(sample) >> 7;
     uint32_t target;
     uint32_t sweep;
@@ -106,8 +108,14 @@ static inline int32_t foundation_library_bassballs_process_sample(
     filtered_b = foundation_library_bassballs_filter(
         sample, &balls->low[lane][1], &balls->band[lane][1],
         frequency_b, 9000u);
-    return foundation_library_clamp_audio(
-        (sample / 8) + (filtered_a + filtered_b) / 2);
+    {
+        int32_t wet = foundation_library_clamp_audio(
+            (sample / 8) + (filtered_a + filtered_b) / 2);
+        uint32_t mix_q16 = ((uint32_t)balls->mix * 65536u) / 127u;
+        return foundation_library_clamp_audio(
+            foundation_library_mul_q16(dry_sample, 65536u - mix_q16)
+            + foundation_library_mul_q16(wet, mix_q16));
+    }
 }
 
 static inline void foundation_library_bassballs_init(
@@ -120,6 +128,7 @@ static inline void foundation_library_bassballs_init(
         return;
     balls->response = 75u;
     balls->distortion = 1u;
+    balls->mix = FOUNDATION_LIBRARY_MIX_FULL;
     foundation_library_bassballs_reset(balls);
 }
 
@@ -129,6 +138,7 @@ static inline void foundation_library_bassballs_reset(void *state)
         (FoundationLibraryBassBalls *)state;
     if (!balls)
         return;
+    balls->mix = FOUNDATION_LIBRARY_MIX_FULL;
     for (uint32_t lane = 0; lane < 2u; ++lane) {
         balls->envelope[lane] = 0u;
         for (uint32_t filter = 0; filter < 2u; ++filter) {
@@ -162,6 +172,17 @@ static const FoundationLibraryParameter
          FOUNDATION_LIBRARY_BASSBALLS_MAX_DIST, 1},
     };
 
+static const FoundationLibraryCalibrationParameter
+    foundation_library_bassballs_calibration_parameters[] = {
+        {"mix", "MIX", "dry/wet", FOUNDATION_LIBRARY_MIX_DRY,
+         FOUNDATION_LIBRARY_MIX_FULL, FOUNDATION_LIBRARY_MIX_FULL},
+    };
+
+static const FoundationLibraryCalibrationDescriptor
+    foundation_library_bassballs_calibration = {
+        1u, foundation_library_bassballs_calibration_parameters,
+    };
+
 static const FoundationLibraryEffect foundation_library_bassballs_effect = {
     "bassballs",
     "Baseket Balls",
@@ -172,7 +193,7 @@ static const FoundationLibraryEffect foundation_library_bassballs_effect = {
     foundation_library_bassballs_reset,
     foundation_library_bassballs_process,
     FOUNDATION_LIBRARY_LANES_NO_CROSS_MIX,
-    0,
+    &foundation_library_bassballs_calibration,
 };
 
 #endif

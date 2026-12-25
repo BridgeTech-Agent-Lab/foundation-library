@@ -26,13 +26,13 @@ may bypass an effect without mutating its state.
 
 ### Approved trimpot direction
 
-Bit Crusher, Stereo Tremolo, Killer Bee Filter, and Discontinued OD retain
+Bit Crusher, Stereo Tremolo, Killer Bee Filter, Discontinued OD, and Baseket Balls retain
 their internal MIX behavior as maintainer-only trimpots, initialized to full
 wet. Their MIX controls are not presented as player controls. Discontinued OD
 does not claim that its hardware reference has a MIX control; its internal
 trimpot exists to give products a consistent calibration path without changing
-the default full-wet behavior. Baseket Balls remains a full-wet processor
-without a MIX trimpot for now.
+the default full-wet behavior. Baseket Balls also exposes a MIX trimpot; its
+compiled default remains full wet.
 
 The trimpots are presented on a dedicated `FX CAL` page. The approved default
 product integration is:
@@ -95,10 +95,12 @@ Useful references:
 
 The current explicit-MIX modules are Bit Crusher, Stereo Tremolo, and Killer
 Bee Filter. Discontinued OD and Baseket Balls have no public MIX parameter;
-Discontinued OD additionally exposes an internal MIX trimpot for product
-calibration, while both remain full-wet processors by default at their effect
-boundary. Adding a public MIX control is not part of the approved direction
-because it would weaken the full-wet player contract.
+both expose an internal MIX trimpot for product calibration and remain
+full-wet processors by default at their effect boundary. The Elkorus-inspired
+model is the current exception: it does not expose an FX CAL page because its
+multi-line level architecture is product-specific. Adding a public MIX
+control is not part of the approved direction because it would weaken the
+full-wet player contract.
 
 ## Hardware-source MIX audit
 
@@ -111,7 +113,7 @@ reference hardware never offers blending.
 |---|---|---|
 | Bit Crusher | Red Panda Bitcrusher | Has an explicit Wet/Dry Mix control. |
 | Discontinued OD | Electro-Harmonix Germanium OD | No MIX control; Gain, Bias, and Volts are the documented controls, with true bypass. |
-| Baseket Balls | Electro-Harmonix Bassballs | No global MIX control; Response and distortion are the documented effect controls, with true bypass. |
+| Baseket Balls | Electro-Harmonix Bassballs | No global MIX control; Response and distortion are the documented effect controls, with true bypass. The Library MIX is an internal calibration trimpot. |
 | Killer Bee Filter | Doepfer A-124 Wasp Filter | Has a `Mix`, but it crossfades LP/HP content to form LP, notch, and HP; it is not a dry/wet blend. |
 | Stereo Tremolo | Seymour Duncan Shape Shifter, as a stereo tremolo reference | DEPTH explicitly blends dry and wet tremolo. This is a reference point, not a claim that our simple tremolo is a clone. |
 | Elkorus-inspired model | Synthoma élkorus v3 | No single global MIX is documented; the three delay lines have separate level, EQ, and pan controls, plus input gain. |
