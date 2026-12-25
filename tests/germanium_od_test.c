@@ -20,6 +20,19 @@ static void test_defaults_preserve_full_scale_reference(void)
     assert(right[0] == -5800000 && right[1] == 5800000);
 }
 
+static void test_mix_endpoints(void)
+{
+    FoundationLibraryGermaniumOd od;
+    int32_t left[1] = {5800000};
+    int32_t right[1] = {-5800000};
+
+    foundation_library_germanium_od_init(&od, 44100u);
+    od.mix = FOUNDATION_LIBRARY_MIX_DRY;
+    foundation_library_germanium_od_process(&od, left, right, 1u);
+    assert(left[0] == 5800000);
+    assert(right[0] == -5800000);
+}
+
 static void test_drive_and_bias_are_finite(void)
 {
     FoundationLibraryGermaniumOd od;
@@ -143,6 +156,7 @@ int main(void)
     assert(foundation_library_germanium_od_parameters[1].initial == 24);
     assert(foundation_library_germanium_od_parameters[2].initial == 8);
     test_defaults_preserve_full_scale_reference();
+    test_mix_endpoints();
     test_drive_and_bias_are_finite();
     test_volts_controls_headroom();
     test_low_gain_does_not_hit_output_rail();

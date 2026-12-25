@@ -26,11 +26,13 @@ may bypass an effect without mutating its state.
 
 ### Approved trimpot direction
 
-Bit Crusher, Stereo Tremolo, and Killer Bee Filter will retain their internal
-MIX behavior as maintainer-only trimpots, initialized to full wet. Their MIX
-controls will not be presented as player controls once the migration is
-implemented. Discontinued OD and Baseket Balls already have no public MIX
-parameter and need no MIX-to-trimpot migration.
+Bit Crusher, Stereo Tremolo, Killer Bee Filter, and Discontinued OD retain
+their internal MIX behavior as maintainer-only trimpots, initialized to full
+wet. Their MIX controls are not presented as player controls. Discontinued OD
+does not claim that its hardware reference has a MIX control; its internal
+trimpot exists to give products a consistent calibration path without changing
+the default full-wet behavior. Baseket Balls remains a full-wet processor
+without a MIX trimpot for now.
 
 The trimpots will be presented on a dedicated behind-the-scenes page. Its
 entry and exit button gestures are intentionally deferred until the page is
@@ -66,10 +68,11 @@ Useful references:
 - [BOSS effects-chain guidance](https://articles.boss.info/order-of-operation-a-guide-to-bass-effects-signal-chain/), which describes blend as a way to preserve low end and punch and notes frequency-selective dry/wet shaping.
 
 The current explicit-MIX modules are Bit Crusher, Stereo Tremolo, and Killer
-Bee Filter. Discontinued OD and Baseket Balls currently have no public MIX
-parameter; they are treated as full-wet processors at their effect boundary.
-Adding a public MIX control to either module is not part of the approved
-direction because it would weaken the full-wet player contract.
+Bee Filter. Discontinued OD and Baseket Balls have no public MIX parameter;
+Discontinued OD additionally exposes an internal MIX trimpot for product
+calibration, while both remain full-wet processors by default at their effect
+boundary. Adding a public MIX control is not part of the approved direction
+because it would weaken the full-wet player contract.
 
 ## Hardware-source MIX audit
 

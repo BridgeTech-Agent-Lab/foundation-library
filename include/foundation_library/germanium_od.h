@@ -22,6 +22,7 @@ typedef struct {
     uint8_t gain;
     uint8_t bias;
     uint8_t volts;
+    uint8_t mix;
 } FoundationLibraryGermaniumOd;
 
 static inline uint32_t foundation_library_germanium_od_abs(int32_t value)
@@ -79,9 +80,17 @@ static inline int32_t foundation_library_germanium_od_process_sample(
     drive_q8 = 256u + (gain_squared * 768u) / (127u * 127u);
     driven = foundation_library_mul_q16(sample, drive_q8 * 256u);
 
-    return driven >= 0
+    driven = driven >= 0
         ? foundation_library_germanium_od_soft_clip(driven, positive_limit)
         : foundation_library_germanium_od_soft_clip(driven, negative_limit);
+    {
+        uint32_t wet_q16 = ((uint32_t)od->mix * 65536u) / 127u;
+        uint32_t dry_q16 = 65536u - wet_q16;
+
+        return foundation_library_clamp_audio(
+            (int64_t)foundation_library_mul_q16(sample, dry_q16) +
+            foundation_library_mul_q16(driven, wet_q16));
+    }
 }
 
 static inline void foundation_library_germanium_od_init(
@@ -95,11 +104,16 @@ static inline void foundation_library_germanium_od_init(
     od->gain = 110u;
     od->bias = 24u;
     od->volts = 8u;
+    od->mix = FOUNDATION_LIBRARY_MIX_FULL;
 }
 
 static inline void foundation_library_germanium_od_reset(void *state)
 {
-    (void)state;
+    FoundationLibraryGermaniumOd *od =
+        (FoundationLibraryGermaniumOd *)state;
+
+    if (od)
+        od->mix = FOUNDATION_LIBRARY_MIX_FULL;
 }
 
 static inline void foundation_library_germanium_od_process(
@@ -127,6 +141,17 @@ static const FoundationLibraryParameter
          FOUNDATION_LIBRARY_GERMANIUM_OD_MAX_VOLTS, 8},
     };
 
+static const FoundationLibraryCalibrationParameter
+    foundation_library_germanium_od_calibration_parameters[] = {
+        {"mix", "MIX", "dry/wet", FOUNDATION_LIBRARY_MIX_DRY,
+         FOUNDATION_LIBRARY_MIX_FULL, FOUNDATION_LIBRARY_MIX_FULL},
+    };
+
+static const FoundationLibraryCalibrationDescriptor
+    foundation_library_germanium_od_calibration = {
+        1u, foundation_library_germanium_od_calibration_parameters,
+    };
+
 static const FoundationLibraryEffect foundation_library_germanium_od_effect = {
     "germanium_od",
     "Discontinued OD",
@@ -137,7 +162,7 @@ static const FoundationLibraryEffect foundation_library_germanium_od_effect = {
     foundation_library_germanium_od_reset,
     foundation_library_germanium_od_process,
     FOUNDATION_LIBRARY_LANES_NO_CROSS_MIX,
-    0,
+    &foundation_library_germanium_od_calibration,
 };
 
 #endif
