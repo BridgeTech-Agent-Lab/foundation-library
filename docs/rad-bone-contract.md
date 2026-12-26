@@ -27,11 +27,11 @@ RATE uses a moderate reverse-audio-shaped control curve followed by integer
 anchor interpolation on a logarithmic frequency curve. This keeps the middle
 of the control near the Bad Stone's measured 1--2 Hz region and concentrates
 the dramatic speed increase toward the clockwise end, as expected from the
-original 1 MΩ reverse-audio RATE pot. The validated 0.20 Hz, 1.88 Hz, and
-17.00 Hz anchors are preserved. The 17.00 Hz upper bound is provisional until
-a cleaner maximum-rate reference capture confirms it. These choices are an
-initial numerical model, not a claim that the original pedal used the same
-digital structure.
+original 1 MΩ reverse-audio RATE pot. The current calibration targets 0.20 Hz
+at minimum, approximately 1.55 Hz at the middle anchor, and 17.00 Hz at
+maximum. The 17.00 Hz upper bound is provisional until a cleaner maximum-rate
+reference capture confirms it. These choices are an initial numerical model,
+not a claim that the original pedal used the same digital structure.
 
 ## Calibration
 
@@ -77,8 +77,8 @@ samples without leaving the signed 24-bit range.
 
 ### Laboratory rate-validation pass
 
-The first current-build Laboratory implementation captures were recorded after
-the logarithmic RATE mapping was adopted:
+The first Laboratory implementation captures were recorded after the initial
+logarithmic RATE mapping was adopted:
 
 - `07-rad-bone-default-log.wav`: RATE 64, expected 1.88 Hz; measured 1.88 Hz
   fundamental with a stronger 3.76 Hz phaser-response component;
@@ -96,8 +96,29 @@ remain temporary analysis artifacts in `tmp/`; this document records the
 measurements and filenames rather than storing the large WAVs in the Library
 repository.
 
-This rate pass is accepted provisionally. The controlled FEEDBACK sweep below
-uses RATE 64, SHIFT 64, AUTO mode, and PHASE MIX 64 held constant.
+Those captures are now historical because the RATE-64 point measured 1.88 Hz,
+while the Bad Stone noon-rate comparison measured approximately 1.54–1.55 Hz.
+The Rad Bone capture was therefore approximately 22% faster at the matched
+control position. The raw WAV files remain temporary analysis artifacts in
+`tmp/` and are not stored in this repository.
+
+### Laboratory rate-correction comparison
+
+The controlled comparison used the same source material and fixed effect
+settings:
+
+- `18-bad-stone-middle-rate.wav`: 96 kHz mono, approximately 46.76 seconds;
+  measured modulation approximately 1.54–1.55 Hz;
+- `19-rad-bone-middle-rate.wav`: 96 kHz stereo, approximately 45.68 seconds;
+  measured modulation approximately 1.88 Hz.
+
+Neither capture clipped. The new anchor table moves Rad Bone RATE 64 toward
+1.55 Hz while retaining the 0.20 Hz minimum and 17.00 Hz maximum. A fresh
+hardware capture is required to accept the corrected mapping.
+
+The controlled FEEDBACK sweep below uses RATE 64, SHIFT 64, AUTO mode, and
+PHASE MIX 64 held constant; its rate setting predates this correction and must
+be rechecked after the corrected build.
 
 ### Laboratory feedback-validation pass
 

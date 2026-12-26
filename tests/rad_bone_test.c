@@ -33,11 +33,11 @@ static void test_contract_and_defaults(void)
     assert(phaser.phase_mix == 64u);
     assert(foundation_library_rad_bone_rate_hundredths(0u)
         == FOUNDATION_LIBRARY_RAD_BONE_MIN_RATE_HUNDREDTHS);
-    assert(foundation_library_rad_bone_rate_hundredths(64u) == 188u);
+    assert(foundation_library_rad_bone_rate_hundredths(64u) == 155u);
     assert(foundation_library_rad_bone_rate_hundredths(127u)
         == FOUNDATION_LIBRARY_RAD_BONE_MAX_RATE_HUNDREDTHS);
     assert(foundation_library_rad_bone_rate_hundredths(32u) == 35u);
-    assert(foundation_library_rad_bone_rate_hundredths(96u) == 328u);
+    assert(foundation_library_rad_bone_rate_hundredths(96u) == 282u);
     assert(foundation_library_rad_bone_rate_hundredths(127u)
         - foundation_library_rad_bone_rate_hundredths(96u)
         > foundation_library_rad_bone_rate_hundredths(96u)

@@ -91,12 +91,13 @@ static inline uint32_t foundation_library_rad_bone_rate_hundredths(
     }
 
     /* Integer anchors approximate a logarithmic 0.20--17.00 Hz curve. The
-     * upper bound is provisional and is based on the current Bad Stone
-     * maximum-rate capture. Keeping the interpolation integer-only avoids a
-     * floating-point or target 64-bit math dependency. */
+     * midpoint is calibrated to approximately 1.55 Hz against the Bad Stone
+     * noon-rate comparison. The upper bound is provisional and is based on
+     * the current Bad Stone maximum-rate capture. Keeping the interpolation
+     * integer-only avoids a floating-point or target 64-bit math dependency. */
     static const uint16_t anchors[] = {
-        20u, 26u, 35u, 46u, 61u, 81u, 107u, 142u, 188u,
-        248u, 328u, 434u, 575u, 760u, 1006u, 1331u, 1700u
+        20u, 26u, 35u, 46u, 61u, 81u, 107u, 118u, 155u,
+        209u, 282u, 381u, 516u, 697u, 943u, 1275u, 1700u
     };
     uint32_t index = control / 8u;
     uint32_t remainder = control % 8u;
