@@ -93,12 +93,34 @@ remain temporary analysis artifacts in `tmp/`; this document records the
 measurements and filenames rather than storing the large WAVs in the Library
 repository.
 
-This rate pass is accepted provisionally. The next controlled Laboratory pass
-is a FEEDBACK sweep with RATE 64, SHIFT 64, AUTO mode, and PHASE MIX 64 held
-constant. Capture feedback values 0, 32, 64, 96, and 127 as separate short,
-unnormalized files under the next numbered test names. Compare peak, RMS,
-spectral emphasis, stability, and audible regeneration against the same
-settings on the real Bad Stone before changing the feedback mapping.
+This rate pass is accepted provisionally. The controlled FEEDBACK sweep below
+uses RATE 64, SHIFT 64, AUTO mode, and PHASE MIX 64 held constant.
+
+### Laboratory feedback-validation pass
+
+The feedback sweep was captured with the Rad Bone rate approximately matched
+to the Bad Stone references:
+
+- Rad Bone captures: `10-rad-bone-feedback-000.wav` through
+  `14-rad-bone-feedback-127.wav`;
+- Bad Stone references: `15-bad-stone-feedback-min.wav`,
+  `17-bad-stone-feedback-middle.wav`, and `16-bad-stone-feedback-max.wav`.
+
+Rad Bone feedback rose monotonically from `-20.27 dBFS` RMS and `-7.81 dBFS`
+peak at 0 to `-14.47 dBFS` RMS and `-0.87 dBFS` peak at 127. No digital
+clipping or runaway instability was observed. The Bad Stone maximum reference
+was quieter at approximately `-18.60 dBFS` RMS and `-2.95 dBFS` peak.
+
+The selected operating point is capture `13`, FEEDBACK `96`: it provides the
+useful high-feedback character while retaining materially more headroom than
+127. FEEDBACK `127` remains a diagnostic extreme, not the provisional normal
+operating ceiling. The raw WAV files remain temporary analysis artifacts and
+are not stored in this repository.
+
+The implementation mapping is intentionally unchanged until the product
+control decision is made: either make the visible FEEDBACK maximum 96, or keep
+the visible 0–127 range while internally clamping/compressing its upper range
+to the selected operating ceiling.
 
 Before product integration, Laboratory must add repeatable measurements for
 manual freeze, feedback stability, phase-notch motion, bounded output, and
