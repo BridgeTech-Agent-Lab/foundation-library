@@ -150,31 +150,10 @@ static inline uint32_t foundation_library_rad_bone_coefficient(
 static inline uint32_t foundation_library_rad_bone_manual_control(
     uint8_t shift)
 {
-    /* The reference manual-shift sweep puts more useful notch motion through
-     * the middle and upper-middle of the control than the first linear model.
-     * Keep the measured minimum, quarter, and maximum anchors, while advancing
-     * the effective phase position at the midpoint and three-quarter point.
-     * Piecewise integer interpolation keeps this target-safe and monotonic. */
-    static const uint8_t input[] = {0u, 32u, 64u, 96u, 127u};
-    static const uint8_t mapped[] = {0u, 32u, 72u, 104u, 127u};
-    uint32_t index;
-    uint32_t remainder;
-    uint32_t span;
-    uint32_t effective;
-
-    if (shift >= input[4])
-        effective = mapped[4];
-    else {
-        index = 0u;
-        while (index < 3u && shift >= input[index + 1u])
-            ++index;
-        remainder = (uint32_t)shift - input[index];
-        span = (uint32_t)input[index + 1u] - input[index];
-        effective = mapped[index]
-            + ((uint32_t)(mapped[index + 1u] - mapped[index])
-               * remainder) / span;
-    }
-    return (effective * 65535u) / 127u;
+    /* Keep Manual SHIFT linear until a matched phase-notch sweep justifies a
+     * different taper. The provisional piecewise remap produced uneven
+     * high-feedback resonances in the upper control range. */
+    return ((uint32_t)shift * 65535u) / 127u;
 }
 
 static inline uint32_t foundation_library_rad_bone_feedback_q16(

@@ -39,12 +39,12 @@ The internal phase recombination amount is represented as a maintainer-only
 `PHASE MIX` calibration value. It is separate from the public parameter list
 and defaults to 64. It must not be presented as a normal player MIX control.
 
-Manual SHIFT uses a bounded piecewise mapping rather than a linear coefficient
-map. The minimum, quarter, and maximum positions remain anchored, while the
-middle and upper-middle positions advance farther through the effective phase
-range. This is a provisional correction from the Laboratory comparison sweep;
-it is intended to bring the audible notch movement closer to the Bad Stone
-without claiming circuit-level equivalence.
+Manual SHIFT currently uses a linear fixed-point mapping. A provisional
+piecewise remap was tested after the first Laboratory comparison, but it
+advanced the middle and upper-middle phase positions into uneven high-feedback
+resonances. It was removed until a matched phase-notch sweep can justify a
+different taper. This deliberately keeps the public control predictable and
+does not claim circuit-level equivalence.
 
 The first prototype keeps calibration volatile and resets it to its compiled
 default. Persistence and product UI integration are deliberately deferred
@@ -134,9 +134,15 @@ corresponding Bad Stone positions. Both devices produced clear phase-notch
 movement, but the strongest tracked attenuation did not occupy the same
 frequency region at every position. Rad Bone's output also fell substantially
 across its SHIFT sweep while the Bad Stone's output rose, so the comparison is
-not a pure notch-position measurement. The new piecewise SHIFT mapping keeps
-the endpoints stable and advances the middle positions as a bounded first
-correction. A fresh hardware sweep is required before this mapping is accepted.
+not a pure notch-position measurement.
+
+A subsequent full manual sweep at FEEDBACK 96 exposed uneven level changes in
+the upper SHIFT range. The WAV remained well below digital clipping, while
+energy moved between the fundamental and upper harmonics, identifying the
+problem as feedback/resonance interaction rather than a raw output-gain step.
+The provisional piecewise remap was therefore rejected and Manual SHIFT was
+returned to the linear mapping. A matched sweep is still required before any
+nonlinear taper is accepted.
 
 ### Laboratory feedback-validation pass
 

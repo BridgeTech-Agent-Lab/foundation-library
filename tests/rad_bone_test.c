@@ -50,9 +50,9 @@ static void test_contract_and_defaults(void)
     assert(foundation_library_rad_bone_manual_control(32u)
         == (32u * 65535u) / 127u);
     assert(foundation_library_rad_bone_manual_control(64u)
-        > (64u * 65535u) / 127u);
+        == (64u * 65535u) / 127u);
     assert(foundation_library_rad_bone_manual_control(96u)
-        > (96u * 65535u) / 127u);
+        == (96u * 65535u) / 127u);
     assert(foundation_library_rad_bone_manual_control(127u) == 65535u);
 }
 
