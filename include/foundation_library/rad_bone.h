@@ -27,6 +27,11 @@ enum {
     FOUNDATION_LIBRARY_RAD_BONE_STAGE_COUNT = 6u
 };
 
+enum {
+    FOUNDATION_LIBRARY_RAD_BONE_MIN_RATE_HUNDREDTHS = 20u,
+    FOUNDATION_LIBRARY_RAD_BONE_MAX_RATE_HUNDREDTHS = 1700u
+};
+
 typedef struct {
     uint32_t sample_rate;
     uint32_t lfo_phase;
@@ -66,6 +71,27 @@ static inline uint32_t foundation_library_rad_bone_div_u64_u32(
     return quotient;
 }
 
+static inline uint32_t foundation_library_rad_bone_rate_hundredths(
+    uint8_t rate)
+{
+    /* Integer anchors approximate a logarithmic 0.20--17.00 Hz curve. The
+     * upper bound is provisional and is based on the current Bad Stone
+     * maximum-rate capture. Keeping the interpolation integer-only avoids a
+     * floating-point or target 64-bit math dependency. */
+    static const uint16_t anchors[] = {
+        20u, 26u, 35u, 46u, 61u, 81u, 107u, 142u, 188u,
+        248u, 328u, 434u, 575u, 760u, 1006u, 1331u, 1700u
+    };
+    uint32_t index = (uint32_t)rate / 8u;
+    uint32_t remainder = (uint32_t)rate % 8u;
+
+    if (index >= 15u)
+        return anchors[15] + ((uint32_t)(anchors[16] - anchors[15])
+            * ((uint32_t)rate - 120u)) / 7u;
+    return anchors[index] + ((uint32_t)(anchors[index + 1u] - anchors[index])
+        * remainder) / 8u;
+}
+
 static inline uint32_t foundation_library_rad_bone_phase_increment(
     uint32_t sample_rate, uint8_t rate)
 {
@@ -74,8 +100,7 @@ static inline uint32_t foundation_library_rad_bone_phase_increment(
 
     if (!sample_rate)
         return 0u;
-    /* Original-style useful range: 0.20 Hz through 32.00 Hz. */
-    rate_hundredths = 20u + ((uint32_t)rate * 3180u) / 127u;
+    rate_hundredths = foundation_library_rad_bone_rate_hundredths(rate);
     if (sample_rate > UINT32_MAX / 100u)
         divisor = UINT32_MAX;
     else

@@ -8,7 +8,8 @@ the reference pedal's schematic, firmware, or artwork.
 
 The first reusable pass is a mono-in/mono-out six-stage fixed-point phaser:
 
-- `RATE`: bounded mapping from approximately 0.20 Hz to 32 Hz;
+- `RATE`: bounded logarithmic mapping from approximately 0.20 Hz to a
+  provisional 17.00 Hz maximum;
 - `FEEDBACK`: bounded regeneration below unity, with output headroom reserved
   for the resonant setting;
 - `SHIFT`: stationary phase position in Manual mode;
@@ -22,8 +23,12 @@ without changing the first mono behavioral model.
 
 The implementation uses six bounded first-order all-pass stages, a fixed-point
 triangle LFO, bounded regeneration, and a small deterministic stage mismatch.
-Those choices are an initial numerical model, not a claim that the original
-pedal used the same digital structure.
+RATE uses integer anchor interpolation on a logarithmic curve so the middle of
+the control is near the Bad Stone's measured 1--2 Hz region rather than near
+the maximum speed. The 17.00 Hz upper bound is provisional until a cleaner
+maximum-rate reference capture confirms it. These choices are an initial
+numerical model, not a claim that the original pedal used the same digital
+structure.
 
 ## Calibration
 

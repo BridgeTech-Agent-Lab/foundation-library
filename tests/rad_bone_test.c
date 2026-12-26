@@ -29,6 +29,12 @@ static void test_contract_and_defaults(void)
     assert(phaser.shift == 64u);
     assert(phaser.mode == FOUNDATION_LIBRARY_RAD_BONE_MODE_AUTO);
     assert(phaser.phase_mix == 64u);
+    assert(foundation_library_rad_bone_rate_hundredths(0u)
+        == FOUNDATION_LIBRARY_RAD_BONE_MIN_RATE_HUNDREDTHS);
+    assert(foundation_library_rad_bone_rate_hundredths(64u) == 188u);
+    assert(foundation_library_rad_bone_rate_hundredths(127u)
+        == FOUNDATION_LIBRARY_RAD_BONE_MAX_RATE_HUNDREDTHS);
+    assert(foundation_library_rad_bone_rate_hundredths(64u) < 300u);
     assert(foundation_library_rad_bone_phase_increment(48000u, 0u) > 0u);
     assert(foundation_library_rad_bone_phase_increment(48000u, 127u)
         > foundation_library_rad_bone_phase_increment(48000u, 0u));
