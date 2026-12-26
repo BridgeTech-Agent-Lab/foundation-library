@@ -4,6 +4,9 @@ This document records research directions for modeling the behavior of real
 analog circuits. Component names are not effect controls and do not guarantee
 a desirable sound. The circuit topology, operating point, gain staging,
 tolerances, and the component's location determine whether a behavior matters.
+Potentiometer value, taper, wiring, and travel behavior are covered by the
+[potentiometer and control-travel contract](potentiometer-control-contract.md)
+and must be analyzed before a digital control curve is chosen.
 
 ## Carbon-composition resistor noise
 

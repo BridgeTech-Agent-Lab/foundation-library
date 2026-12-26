@@ -45,6 +45,7 @@ For technical details, see the [dual-lane contract](docs/dual-lane-contract.md),
 the [effect flavor contract](docs/effect-flavor-contract.md), the [test and
 analysis fixtures](docs/future-test-and-analysis.md), the
 [component-behavior research notes](docs/component-behavior-research.md), and
+the [potentiometer and control-travel contract](docs/potentiometer-control-contract.md),
 the individual
 [effect contracts](docs/), including the [Killer Bee filter
 contract](docs/killer-bee-filter-contract.md). The future phaser,
