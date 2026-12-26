@@ -39,6 +39,13 @@ The internal phase recombination amount is represented as a maintainer-only
 `PHASE MIX` calibration value. It is separate from the public parameter list
 and defaults to 64. It must not be presented as a normal player MIX control.
 
+Manual SHIFT uses a bounded piecewise mapping rather than a linear coefficient
+map. The minimum, quarter, and maximum positions remain anchored, while the
+middle and upper-middle positions advance farther through the effective phase
+range. This is a provisional correction from the Laboratory comparison sweep;
+it is intended to bring the audible notch movement closer to the Bad Stone
+without claiming circuit-level equivalence.
+
 The first prototype keeps calibration volatile and resets it to its compiled
 default. Persistence and product UI integration are deliberately deferred
 until the model has been measured in Laboratory.
@@ -119,6 +126,17 @@ hardware capture is required to accept the corrected mapping.
 The controlled FEEDBACK sweep below uses RATE 64, SHIFT 64, AUTO mode, and
 PHASE MIX 64 held constant; its rate setting predates this correction and must
 be rechecked after the corrected build.
+
+### Laboratory phase-notch comparison
+
+The first manual SHIFT comparison used five Rad Bone positions and five
+corresponding Bad Stone positions. Both devices produced clear phase-notch
+movement, but the strongest tracked attenuation did not occupy the same
+frequency region at every position. Rad Bone's output also fell substantially
+across its SHIFT sweep while the Bad Stone's output rose, so the comparison is
+not a pure notch-position measurement. The new piecewise SHIFT mapping keeps
+the endpoints stable and advances the middle positions as a bounded first
+correction. A fresh hardware sweep is required before this mapping is accepted.
 
 ### Laboratory feedback-validation pass
 
