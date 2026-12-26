@@ -35,6 +35,9 @@ jobs:
           cc -std=c99 -Wall -Wextra -Werror -Iinclude \
             tests/killer_bee_filter_test.c -o build/killer_bee_filter_test
           build/killer_bee_filter_test
+          cc -std=c99 -Wall -Wextra -Werror -Iinclude -Itests \
+            tests/rad_bone_test.c -o build/rad_bone_test
+          build/rad_bone_test
           cc -std=c99 -Wall -Wextra -Werror -Iinclude \
             tests/mix_contract_test.c -o build/mix_contract_test
           build/mix_contract_test

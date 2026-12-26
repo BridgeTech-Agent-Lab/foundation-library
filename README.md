@@ -12,6 +12,8 @@ Laboratory and then used by any FM-1 synth that needs them.
 - **Baseket Balls** — adds an envelope-driven twin-filter sound.
 - **Stereo Tremolo** — modulates Left and Right with linked triangle VCAs.
 - **Killer Bee Filter** — a Wasp-family-inspired nonlinear multimode filter.
+- **Rad Bone** — a six-stage Bad Stone-inspired phaser prototype under
+  Laboratory validation.
 
 These are audio modules, not standalone firmware or plug-ins. Each product
 chooses which effects to include and how to present them to the player.
@@ -49,6 +51,8 @@ contract](docs/killer-bee-filter-contract.md). The future phaser,
 flanger, and chorus/ensemble roadmap for the `string-string` instrument is in
 [string-string future effects](docs/string-string-future-effects.md). These
 test tools and future candidates are separate from the runtime effect contract.
+The current Rad Bone prototype contract and capture evidence are in
+[rad-bone-contract.md](docs/rad-bone-contract.md).
 
 ## Credits and license
 
