@@ -70,10 +70,37 @@ structure.
 
 The host contract now additionally checks the dry and full phase-recombination
 endpoints and runs the maximum-rate, maximum-feedback setting for 96,000
-samples without leaving the signed 24-bit range. Laboratory still needs a
-separate implementation capture and calibration pass against these reference
-recordings before Rad Bone is promoted into The Elk.
+samples without leaving the signed 24-bit range.
+
+### Laboratory rate-validation pass
+
+The first current-build Laboratory implementation captures were recorded after
+the logarithmic RATE mapping was adopted:
+
+- `07-rad-bone-default-log.wav`: RATE 64, expected 1.88 Hz; measured 1.88 Hz
+  fundamental with a stronger 3.76 Hz phaser-response component;
+- `08-rad-bone-rate-min-log.wav`: RATE 0 in AUTO mode, expected 0.20 Hz;
+  measured 0.197 Hz fundamental with a stronger 0.395 Hz response component;
+- `09-rad-bone-rate-max-log.wav`: RATE 127, expected 17.00 Hz; measured
+  16.99–17.01 Hz.
+
+The captures are 96 kHz stereo WAVs of approximately 46 seconds each. None
+contains digital clipping, and their RMS/peak levels remain closely matched
+across the three RATE settings. The stronger second-harmonic response at the
+default and minimum settings is consistent with the phaser's two-way spectral
+response to the triangle sweep; it is not evidence of a sine LFO. These files
+remain temporary analysis artifacts in `tmp/`; this document records the
+measurements and filenames rather than storing the large WAVs in the Library
+repository.
+
+This rate pass is accepted provisionally. The next controlled Laboratory pass
+is a FEEDBACK sweep with RATE 64, SHIFT 64, AUTO mode, and PHASE MIX 64 held
+constant. Capture feedback values 0, 32, 64, 96, and 127 as separate short,
+unnormalized files under the next numbered test names. Compare peak, RMS,
+spectral emphasis, stability, and audible regeneration against the same
+settings on the real Bad Stone before changing the feedback mapping.
 
 Before product integration, Laboratory must add repeatable measurements for
-rate sweep, manual freeze, feedback stability, phase-notch motion, bounded
-output, and string-machine chord material.
+manual freeze, feedback stability, phase-notch motion, bounded output, and
+string-machine chord material. The rate-sweep item is now covered by the
+current implementation captures above.
