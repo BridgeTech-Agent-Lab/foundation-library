@@ -76,6 +76,20 @@ static inline uint32_t foundation_library_rad_bone_div_u64_u32(
 static inline uint32_t foundation_library_rad_bone_rate_hundredths(
     uint8_t rate)
 {
+    uint32_t control;
+
+    /* The original RATE control is a 1M reverse-audio pot: most of the
+     * dramatic speed increase is concentrated toward the clockwise end. Keep
+     * the validated 0, 64, and 127 anchors, but give the virtual control a
+     * moderate reverse-audio shape before applying the logarithmic frequency
+     * curve. The bounded square uses only 32-bit fixed-point arithmetic. */
+    if (rate <= 64u) {
+        control = ((uint32_t)rate * (uint32_t)rate + 32u) / 64u;
+    } else {
+        uint32_t upper = (uint32_t)rate - 64u;
+        control = 64u + (upper * upper + 31u) / 63u;
+    }
+
     /* Integer anchors approximate a logarithmic 0.20--17.00 Hz curve. The
      * upper bound is provisional and is based on the current Bad Stone
      * maximum-rate capture. Keeping the interpolation integer-only avoids a
@@ -84,12 +98,12 @@ static inline uint32_t foundation_library_rad_bone_rate_hundredths(
         20u, 26u, 35u, 46u, 61u, 81u, 107u, 142u, 188u,
         248u, 328u, 434u, 575u, 760u, 1006u, 1331u, 1700u
     };
-    uint32_t index = (uint32_t)rate / 8u;
-    uint32_t remainder = (uint32_t)rate % 8u;
+    uint32_t index = control / 8u;
+    uint32_t remainder = control % 8u;
 
     if (index >= 15u)
         return anchors[15] + ((uint32_t)(anchors[16] - anchors[15])
-            * ((uint32_t)rate - 120u)) / 7u;
+            * (control - 120u)) / 7u;
     return anchors[index] + ((uint32_t)(anchors[index + 1u] - anchors[index])
         * remainder) / 8u;
 }

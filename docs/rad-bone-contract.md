@@ -23,12 +23,15 @@ without changing the first mono behavioral model.
 
 The implementation uses six bounded first-order all-pass stages, a fixed-point
 triangle LFO, bounded regeneration, and a small deterministic stage mismatch.
-RATE uses integer anchor interpolation on a logarithmic curve so the middle of
-the control is near the Bad Stone's measured 1--2 Hz region rather than near
-the maximum speed. The 17.00 Hz upper bound is provisional until a cleaner
-maximum-rate reference capture confirms it. These choices are an initial
-numerical model, not a claim that the original pedal used the same digital
-structure.
+RATE uses a moderate reverse-audio-shaped control curve followed by integer
+anchor interpolation on a logarithmic frequency curve. This keeps the middle
+of the control near the Bad Stone's measured 1--2 Hz region and concentrates
+the dramatic speed increase toward the clockwise end, as expected from the
+original 1 MΩ reverse-audio RATE pot. The validated 0.20 Hz, 1.88 Hz, and
+17.00 Hz anchors are preserved. The 17.00 Hz upper bound is provisional until
+a cleaner maximum-rate reference capture confirms it. These choices are an
+initial numerical model, not a claim that the original pedal used the same
+digital structure.
 
 ## Calibration
 
