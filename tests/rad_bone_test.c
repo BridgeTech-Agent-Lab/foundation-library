@@ -145,11 +145,76 @@ static void test_reset_is_deterministic(void)
     }
 }
 
+static void test_phase_mix_endpoints_and_long_run_stability(void)
+{
+    FoundationLibraryRadBone dry;
+    FoundationLibraryRadBone wet;
+    FoundationLibraryRadBone extreme;
+    int32_t dry_left[256];
+    int32_t dry_right[256];
+    int32_t wet_left[256];
+    int32_t wet_right[256];
+    uint32_t changed = 0u;
+    int32_t maximum = 0;
+
+    foundation_library_rad_bone_init(&dry, 48000u);
+    foundation_library_rad_bone_init(&wet, 48000u);
+    foundation_library_rad_bone_init(&extreme, 96000u);
+    dry.phase_mix = 0u;
+    wet.phase_mix = 127u;
+    extreme.rate = 127u;
+    extreme.feedback = 127u;
+    extreme.phase_mix = 127u;
+    for (uint32_t index = 0u; index < 256u; ++index) {
+        int32_t left = 2400000 + (int32_t)((index * 19001u) % 1300000u);
+        int32_t right = -1700000 - (int32_t)((index * 12011u) % 1100000u);
+
+        dry_left[index] = left;
+        dry_right[index] = right;
+        wet_left[index] = left;
+        wet_right[index] = right;
+    }
+    foundation_library_rad_bone_process(
+        &dry, dry_left, dry_right, 256u);
+    foundation_library_rad_bone_process(
+        &wet, wet_left, wet_right, 256u);
+    for (uint32_t index = 0u; index < 256u; ++index) {
+        assert(dry_left[index] ==
+               2400000 + (int32_t)((index * 19001u) % 1300000u));
+        assert(dry_right[index] ==
+               -1700000 - (int32_t)((index * 12011u) % 1100000u));
+        if (wet_left[index] != dry_left[index]
+            || wet_right[index] != dry_right[index])
+            ++changed;
+    }
+    assert(changed > 0u);
+
+    for (uint32_t index = 0u; index < 96000u; ++index) {
+        int32_t left = index & 1u ? 8388607 : -8388608;
+        int32_t right = index % 3u ? 5000000 : -5000000;
+        int64_t left_magnitude;
+        int64_t right_magnitude;
+
+        foundation_library_rad_bone_process(
+            &extreme, &left, &right, 1u);
+        assert(left >= -8388608 && left <= 8388607);
+        assert(right >= -8388608 && right <= 8388607);
+        left_magnitude = left < 0 ? -(int64_t)left : left;
+        right_magnitude = right < 0 ? -(int64_t)right : right;
+        if (left_magnitude > maximum)
+            maximum = (int32_t)left_magnitude;
+        if (right_magnitude > maximum)
+            maximum = (int32_t)right_magnitude;
+    }
+    assert(maximum <= 8388608);
+}
+
 int main(void)
 {
     test_contract_and_defaults();
     test_bounded_output_and_lane_isolation();
     test_controls_change_the_sound();
     test_reset_is_deterministic();
+    test_phase_mix_endpoints_and_long_run_stability();
     return 0;
 }
