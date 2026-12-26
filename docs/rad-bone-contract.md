@@ -37,11 +37,13 @@ until the model has been measured in Laboratory.
 
 ## Capture evidence
 
-The local bench recordings used to define the first behavior pass are the
-`01`–`10` Rad Bone captures in the workspace `tmp/` directory. The raw files
-remain untouched. Level-matched comparison copies are generated under
-`tmp/rad-bone-level-matched/` with the bypass-reference RMS as their common
-target; they are analysis artifacts, not release assets.
+The local bench recordings used to define the first behavior pass are
+reference-pedal captures: Foundation drove a real Bad Stone, producing the
+`01`–`10` recordings in the workspace `tmp/` directory. They are evidence
+about the reference pedal, not output from the Rad Bone implementation. The
+raw files remain untouched. Level-matched comparison copies are generated
+under `tmp/rad-bone-level-matched/` with the bypass-reference RMS as their
+common target; they are analysis artifacts, not release assets.
 
 The captures establish these useful acceptance observations:
 
@@ -52,17 +54,20 @@ The captures establish these useful acceptance observations:
 - raw RMS must not be used as a direct product-gain target because the pedal
   and recording path levels are not matched captures.
 
-The level-matched analysis also provides repeatable evidence for the control
-directions: the maximum-feedback capture reached the highest matched peak at
-approximately `-7.44 dBFS`, the manual-shift sweep moved its measured spectral
-centroid across approximately `493–1322 Hz`, and the auto-rate sweep moved it
-across approximately `541–1492 Hz`. All ten captures were 96 kHz mono WAVs
-with zero clipped samples. These are recording-path observations, not claims
-that the reference pedal uses the same digital structure.
+The level-matched analysis also provides repeatable reference-pedal evidence
+for the control directions: the maximum-feedback capture reached the highest
+matched peak at approximately `-7.44 dBFS`, the manual-shift sweep moved its
+measured spectral centroid across approximately `493–1322 Hz`, and the
+auto-rate sweep moved it across approximately `541–1492 Hz`. All ten captures
+were 96 kHz mono WAVs with zero clipped samples. These are recording-path
+observations, not claims that the reference pedal uses the same digital
+structure.
 
 The host contract now additionally checks the dry and full phase-recombination
 endpoints and runs the maximum-rate, maximum-feedback setting for 96,000
-samples without leaving the signed 24-bit range.
+samples without leaving the signed 24-bit range. Laboratory still needs a
+separate implementation capture and calibration pass against these reference
+recordings before Rad Bone is promoted into The Elk.
 
 Before product integration, Laboratory must add repeatable measurements for
 rate sweep, manual freeze, feedback stability, phase-notch motion, bounded
