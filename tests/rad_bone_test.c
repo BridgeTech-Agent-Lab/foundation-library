@@ -23,6 +23,8 @@ static void test_contract_and_defaults(void)
     assert(foundation_library_rad_bone_effect.calibration != 0);
     assert(foundation_library_rad_bone_effect.calibration->parameter_count
         == 1u);
+    assert(foundation_library_rad_bone_effect.parameters
+        [FOUNDATION_LIBRARY_RAD_BONE_PARAM_FEEDBACK].maximum == 96);
     foundation_library_rad_bone_init(&phaser, 48000u);
     assert(phaser.rate == 64u);
     assert(phaser.feedback == 32u);

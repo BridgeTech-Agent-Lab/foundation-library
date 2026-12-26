@@ -113,14 +113,16 @@ was quieter at approximately `-18.60 dBFS` RMS and `-2.95 dBFS` peak.
 
 The selected operating point is capture `13`, FEEDBACK `96`: it provides the
 useful high-feedback character while retaining materially more headroom than
-127. FEEDBACK `127` remains a diagnostic extreme, not the provisional normal
-operating ceiling. The raw WAV files remain temporary analysis artifacts and
-are not stored in this repository.
+127. The public FEEDBACK control range is therefore `0–96`. FEEDBACK `127`
+remains available only as a diagnostic extreme for host stress tests; it is not
+part of the player-facing parameter contract. The raw WAV files remain
+temporary analysis artifacts and are not stored in this repository.
 
-The implementation mapping is intentionally unchanged until the product
-control decision is made: either make the visible FEEDBACK maximum 96, or keep
-the visible 0–127 range while internally clamping/compressing its upper range
-to the selected operating ceiling.
+The internal mapping continues to use the full implementation scale when it is
+given a diagnostic value directly. In particular, the existing denominator of
+`127` is retained so the public value `96` produces the same internal setting
+and sound as capture `13`; changing that denominator would silently change the
+calibrated operating point.
 
 Before product integration, Laboratory must add repeatable measurements for
 manual freeze, feedback stability, phase-notch motion, bounded output, and
